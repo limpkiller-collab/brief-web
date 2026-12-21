@@ -1,0 +1,2080 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080c14">
+<title>포트폴리오 브리핑</title>
+<style>
+/* =====================================================================
+   포트폴리오 브리핑 · 실데이터 시안
+   Aesthetic: Before (Dark Glass Semantic v3 + subtle ambient depth)
+   Data: 100% live-extracted from ★주식 투자 포트폴리오 (Portfolio · History · Monthly review)
+   Offline-first standalone single HTML.
+   ===================================================================== */
+
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-xl: 24px;
+  --r-pill: 999px;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --nav-pad-bottom: 104px;
+}
+
+:root[data-theme="dark"] {
+  --bg-solid: #080c14;
+  --bg-page: linear-gradient(155deg, #070b12 0%, #0b111e 52%, #080d17 100%);
+  --ambient-1: rgba(56, 130, 224, 0.16);
+  --ambient-2: rgba(20, 148, 136, 0.11);
+  --ambient-3: rgba(94, 114, 210, 0.09);
+  --glass: rgba(18, 26, 44, 0.62);
+  --glass-soft: rgba(255, 255, 255, 0.045);
+  --glass-border: rgba(255, 255, 255, 0.105);
+  --glass-highlight: rgba(255, 255, 255, 0.14);
+  --hairline: rgba(255, 255, 255, 0.08);
+  --hover-bg: rgba(255, 255, 255, 0.065);
+  --seg-bg: rgba(255, 255, 255, 0.075);
+  --seg-active: rgba(255, 255, 255, 0.16);
+  --shadow-card: 0 14px 38px -18px rgba(0, 0, 0, 0.72);
+  --shadow-modal: 0 28px 72px -16px rgba(0, 0, 0, 0.82);
+  --scrim: rgba(3, 6, 12, 0.68);
+  --modal-bg: rgba(15, 22, 38, 0.96);
+  --ink: #eef3fb;
+  --ink-2: #b4bfd6;
+  --ink-3: #8391ad;
+  --accent: #63c2ff;
+  --accent-soft: rgba(99, 194, 255, 0.14);
+  --accent-ink: #071320;
+  --accent-line: #58b8f8;
+  --pos: #34d399;
+  --pos-soft: rgba(52, 211, 153, 0.15);
+  --neg: #f87171;
+  --neg-soft: rgba(251, 113, 133, 0.15);
+  --warn: #fbbf24;
+  --warn-soft: rgba(251, 191, 36, 0.16);
+  --info: #81a6f8;
+  --info-soft: rgba(129, 166, 248, 0.15);
+  --chart-grid: rgba(255, 255, 255, 0.075);
+  --tooltip-bg: rgba(238, 243, 251, 0.96);
+  --tooltip-ink: #0d1626;
+  --tooltip-sub: #475569;
+  --cap-bg: rgba(18, 22, 34, 0.62);
+  --cap-border: rgba(255, 255, 255, 0.14);
+  --cap-active: rgba(255, 255, 255, 0.17);
+  --cap-icon: rgba(255, 255, 255, 0.72);
+  --cap-icon-active: #ffffff;
+  --lens-bg: rgba(22, 26, 36, 0.56);
+  --lens-border: rgba(255, 255, 255, 0.24);
+  --mix-1: #5ab8f5;
+  --mix-2: #34d399;
+  --mix-3: #8fa8f8;
+  --mix-4: #fbbf24;
+  --mix-5: #fb7185;
+  --mix-6: #94a3b8;
+  --mix-7: #64748b;
+  --mix-8: #38bdf8;
+}
+
+:root[data-theme="light"] {
+  --bg-solid: #dde9fa;
+  --bg-page: linear-gradient(135deg, #cfe3ff 0%, #e7eefc 38%, #ccf3ee 72%, #dce5ff 100%);
+  --ambient-1: rgba(56, 139, 253, 0.46);
+  --ambient-2: rgba(28, 198, 179, 0.36);
+  --ambient-3: rgba(124, 152, 255, 0.40);
+  --glass: rgba(255, 255, 255, 0.30);
+  --glass-soft: rgba(255, 255, 255, 0.20);
+  --glass-border: rgba(255, 255, 255, 0.84);
+  --glass-highlight: rgba(255, 255, 255, 0.96);
+  --hairline: rgba(15, 35, 75, 0.085);
+  --hover-bg: rgba(0, 102, 204, 0.065);
+  --seg-bg: rgba(15, 35, 75, 0.07);
+  --seg-active: rgba(255, 255, 255, 0.86);
+  --shadow-card: 0 14px 36px -18px rgba(20, 52, 118, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 0 -1px 0 rgba(255, 255, 255, 0.35);
+  --shadow-modal: 0 28px 72px -20px rgba(15, 35, 75, 0.28);
+  --scrim: rgba(15, 25, 45, 0.36);
+  --modal-bg: rgba(250, 252, 255, 0.97);
+  --ink: #0f1b2e;
+  --ink-2: #43516b;
+  --ink-3: #5b6982;
+  --accent: #0066cc;
+  --accent-soft: rgba(0, 102, 204, 0.1);
+  --accent-ink: #ffffff;
+  --accent-line: #0066cc;
+  --pos: #0d824b;
+  --pos-soft: rgba(12, 122, 75, 0.12);
+  --neg: #cf2a3c;
+  --neg-soft: rgba(196, 43, 61, 0.11);
+  --warn: #946000;
+  --warn-soft: rgba(148, 96, 0, 0.13);
+  --info: #3154b8;
+  --info-soft: rgba(49, 84, 184, 0.11);
+  --chart-grid: rgba(15, 35, 75, 0.085);
+  --tooltip-bg: rgba(15, 27, 46, 0.95);
+  --tooltip-ink: #f8fafc;
+  --tooltip-sub: #cbd5e1;
+  --cap-bg: rgba(22, 28, 42, 0.78);
+  --cap-border: rgba(255, 255, 255, 0.22);
+  --cap-active: rgba(255, 255, 255, 0.17);
+  --cap-icon: rgba(255, 255, 255, 0.72);
+  --cap-icon-active: #ffffff;
+  --lens-bg: rgba(22, 26, 36, 0.58);
+  --lens-border: rgba(255, 255, 255, 0.28);
+  --mix-1: #0066cc;
+  --mix-2: #0c7a4b;
+  --mix-3: #4f6fd6;
+  --mix-4: #b07300;
+  --mix-5: #c42b3d;
+  --mix-6: #64748b;
+  --mix-7: #94a3b8;
+  --mix-8: #0284c7;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; background: var(--bg-solid); color-scheme: dark; }
+html[data-theme="light"] { color-scheme: light; }
+body {
+  min-height: 100vh; min-height: 100dvh;
+  font-family: var(--font-sans); font-size: 14px; line-height: 1.55;
+  color: var(--ink); background: var(--bg-page); background-attachment: fixed;
+  font-variant-numeric: tabular-nums; word-break: keep-all; overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  padding-top: var(--safe-top);
+}
+body.modal-open { overflow: hidden; }
+button, input, select { font: inherit; color: inherit; }
+button { background: none; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+svg { display: block; max-width: 100%; }
+
+.ambient { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.ambient span { position: absolute; border-radius: 50%; filter: blur(88px); }
+.ambient .a1 { width: min(56vw, 680px); height: min(56vw, 680px); left: -14%; top: -18%; background: var(--ambient-1); }
+.ambient .a2 { width: min(48vw, 560px); height: min(48vw, 560px); right: -12%; top: 14%; background: var(--ambient-2); }
+.ambient .a3 { width: min(50vw, 600px); height: min(50vw, 600px); left: 28%; bottom: -24%; background: var(--ambient-3); }
+
+.app-shell {
+  position: relative; z-index: 1; width: 100%; max-width: 1320px; margin: 0 auto;
+  padding: 16px calc(16px + var(--safe-right)) calc(var(--nav-pad-bottom) + var(--safe-bottom)) calc(16px + var(--safe-left));
+}
+
+.topbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 14px; margin-bottom: 18px; border-radius: var(--r-xl);
+  background: var(--glass); border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-card), inset 0 1px 0 var(--glass-highlight);
+  -webkit-backdrop-filter: blur(24px) saturate(150%); backdrop-filter: blur(24px) saturate(150%);
+}
+.brand-group { display: flex; align-items: center; gap: 11px; min-width: 0; }
+.brand-mark {
+  width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
+  background: var(--accent-soft); border: 1px solid var(--glass-border); color: var(--accent); flex: none;
+}
+.brand-text { min-width: 0; }
+.brand-title-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.brand-title { font-size: 16px; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.live-tag {
+  display: inline-flex; align-items: center; gap: 5px; height: 21px; padding: 0 8px;
+  border-radius: var(--r-pill); font-size: 11px; font-weight: 600;
+  color: var(--pos); background: var(--pos-soft); white-space: nowrap; flex: none;
+}
+.live-tag i { width: 6px; height: 6px; border-radius: 50%; background: var(--pos); display: block; }
+.brand-sub { font-size: 12px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 767px) {
+  .brand-title-row .live-tag {
+    width: 10px; height: 10px; padding: 0; border-radius: 50%;
+    font-size: 0; line-height: 0; overflow: hidden;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: transparent; border: none;
+  }
+  .brand-title-row .live-tag i { width: 7px; height: 7px; }
+}
+
+.desktop-nav {
+  display: none; align-items: center; gap: 2px; padding: 3px;
+  border-radius: var(--r-pill); background: var(--seg-bg); border: 1px solid var(--hairline);
+}
+.desktop-nav button {
+  min-height: 36px; padding: 0 14px; border-radius: var(--r-pill);
+  font-size: 13px; font-weight: 600; color: var(--ink-2); white-space: nowrap;
+  transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out), transform 140ms var(--ease-out);
+}
+.desktop-nav button:active { transform: scale(0.97); }
+.desktop-nav button[aria-selected="true"] { background: var(--seg-active); color: var(--ink); box-shadow: 0 1px 4px rgba(0,0,0,0.14); }
+
+.top-actions { display: flex; align-items: center; gap: 6px; flex: none; }
+.icon-btn {
+  width: 40px; height: 40px; border-radius: 12px; display: inline-grid; place-items: center;
+  color: var(--ink-2); background: var(--glass-soft); border: 1px solid var(--hairline);
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), transform 140ms var(--ease-out);
+}
+.icon-btn:active { transform: scale(0.95); }
+.action-btn {
+  min-height: 40px; padding: 0 13px; border-radius: 12px; display: inline-flex; align-items: center; gap: 7px;
+  font-size: 13px; font-weight: 600; color: var(--ink); background: var(--glass-soft); border: 1px solid var(--hairline);
+  white-space: nowrap; transition: background-color 160ms var(--ease-out), transform 140ms var(--ease-out);
+}
+.action-btn:active { transform: scale(0.97); }
+.action-btn.primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+.hide-mobile { display: none; }
+
+@media (hover: hover) and (pointer: fine) {
+  .desktop-nav button:hover:not([aria-selected="true"]) { color: var(--ink); background: var(--hover-bg); }
+  .icon-btn:hover, .action-btn:not(.primary):hover { background: var(--hover-bg); color: var(--ink); }
+  .action-btn.primary:hover { filter: brightness(1.06); }
+}
+
+.card {
+  position: relative; min-width: 0; border-radius: var(--r-xl); padding: 20px;
+  background: var(--glass); border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-card), inset 0 1px 0 var(--glass-highlight);
+  -webkit-backdrop-filter: blur(24px) saturate(150%); backdrop-filter: blur(24px) saturate(150%);
+}
+.card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+.card-title { font-size: 15.5px; font-weight: 700; letter-spacing: -0.015em; line-height: 1.3; color: var(--ink); }
+.card-sub { font-size: 12.5px; color: var(--ink-3); margin-top: 2px; }
+
+.view-panel { display: none; }
+.view-panel.active { display: block; animation: viewReveal 220ms var(--ease-out); }
+@keyframes viewReveal { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+.bento-home { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.split-2 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.stack-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+
+.hero-brief { padding: 22px; }
+.hero-top-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+.regime-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: var(--r-pill); font-size: 12px; font-weight: 600; color: var(--accent); background: var(--accent-soft); }
+.hero-date-note { font-size: 12px; color: var(--ink-3); }
+.hero-headline { font-size: 21px; font-weight: 700; line-height: 1.38; letter-spacing: -0.025em; color: var(--ink); max-width: 34ch; text-wrap: balance; }
+.hero-summary { margin-top: 10px; font-size: 14px; line-height: 1.62; color: var(--ink-2); max-width: 66ch; }
+
+.kpi-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--hairline); }
+.kpi-cell { min-width: 0; padding: 12px 13px; border-radius: var(--r-md); background: var(--glass-soft); border: 1px solid var(--hairline); }
+.kpi-label { font-size: 12px; color: var(--ink-3); margin-bottom: 4px; }
+.kpi-val { font-size: 19px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; }
+.kpi-delta { font-size: 12px; margin-top: 3px; color: var(--ink-2); }
+
+.pos { color: var(--pos); }
+.neg { color: var(--neg); }
+.warn { color: var(--warn); }
+.info { color: var(--info); }
+.accent { color: var(--accent); }
+
+.market-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.mkt-item { min-width: 0; padding: 11px 12px; border-radius: var(--r-md); background: var(--glass-soft); border: 1px solid var(--hairline); display: flex; flex-direction: column; gap: 2px; }
+.mkt-name { font-size: 12px; color: var(--ink-3); }
+.mkt-row { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+.mkt-val { font-size: 14.5px; font-weight: 700; color: var(--ink); }
+.mkt-chg { font-size: 12px; font-weight: 600; }
+
+.seg {
+  display: inline-flex; align-items: center; gap: 2px; padding: 3px; border-radius: 12px;
+  background: var(--seg-bg); border: 1px solid var(--hairline); max-width: 100%; overflow-x: auto; scrollbar-width: none;
+}
+.seg::-webkit-scrollbar { display: none; }
+.seg button {
+  min-height: 32px; padding: 0 11px; border-radius: 9px; font-size: 12px; font-weight: 600; color: var(--ink-2);
+  white-space: nowrap; flex: none; transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), transform 140ms var(--ease-out);
+}
+.seg button:active { transform: scale(0.96); }
+.seg button.active { background: var(--seg-active); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,0.14); }
+
+.chart-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.toggle-chip {
+  min-height: 34px; padding: 0 11px; border-radius: 10px; display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; font-weight: 600; color: var(--ink-2); background: var(--glass-soft); border: 1px solid var(--hairline);
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), transform 140ms var(--ease-out);
+}
+.toggle-chip:active { transform: scale(0.96); }
+
+.chart-stage { position: relative; width: 100%; height: 256px; min-width: 0; user-select: none; -webkit-user-select: none; touch-action: pan-y; }
+.chart-stage.tall { height: 324px; }
+.chart-svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.chart-tooltip {
+  position: absolute; top: 6px; left: 0; min-width: 170px; padding: 9px 12px; border-radius: 12px;
+  background: var(--tooltip-bg); color: var(--tooltip-ink); box-shadow: 0 10px 28px -8px rgba(0,0,0,0.45);
+  pointer-events: none; opacity: 0; transform: translateY(-4px) scale(0.97);
+  transition: opacity 130ms var(--ease-out), transform 130ms var(--ease-out); z-index: 6;
+}
+.chart-tooltip.visible { opacity: 1; transform: translateY(0) scale(1); }
+.tt-date { font-size: 11px; font-weight: 600; color: var(--tooltip-sub); margin-bottom: 2px; }
+.tt-main { font-size: 14.5px; font-weight: 700; line-height: 1.25; }
+.tt-sub { font-size: 11.5px; color: var(--tooltip-sub); margin-top: 2px; }
+
+.chart-legend { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; font-size: 12px; color: var(--ink-3); flex-wrap: wrap; }
+.legend-items { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.legend-item { display: inline-flex; align-items: center; gap: 6px; }
+.legend-line { width: 14px; height: 2.5px; border-radius: 2px; background: var(--accent-line); }
+
+.insight-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.insight-card {
+  display: flex; align-items: flex-start; gap: 12px; padding: 14px; border-radius: var(--r-md);
+  background: var(--glass-soft); border: 1px solid var(--hairline); min-width: 0;
+}
+.icon-chip { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; flex: none; margin-top: 1px; }
+.icon-chip.pos { background: var(--pos-soft); color: var(--pos); }
+.icon-chip.neg { background: var(--neg-soft); color: var(--neg); }
+.icon-chip.warn { background: var(--warn-soft); color: var(--warn); }
+.icon-chip.info { background: var(--info-soft); color: var(--info); }
+.insight-body { min-width: 0; }
+.insight-title { font-size: 13.5px; font-weight: 700; color: var(--ink); line-height: 1.35; }
+.insight-desc { font-size: 12.5px; color: var(--ink-2); margin-top: 3px; line-height: 1.5; }
+
+.contrib-list { display: flex; flex-direction: column; gap: 10px; }
+.contrib-row { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(76px, 1.05fr) 76px; align-items: center; gap: 10px; min-height: 36px; }
+.contrib-name-wrap { min-width: 0; }
+.contrib-name { font-size: 13.5px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.contrib-cat { font-size: 11.5px; color: var(--ink-3); }
+.contrib-track { position: relative; height: 10px; border-radius: var(--r-pill); background: var(--seg-bg); overflow: hidden; }
+.contrib-mid { position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--glass-border); }
+.contrib-bar { position: absolute; top: 1px; bottom: 1px; border-radius: var(--r-pill); }
+.contrib-bar.pos { background: var(--pos); }
+.contrib-bar.neg { background: var(--neg); }
+.contrib-val { text-align: right; font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+
+.accordion-list { display: flex; flex-direction: column; gap: 8px; }
+.acc-item { border-radius: var(--r-md); background: var(--glass-soft); border: 1px solid var(--hairline); overflow: hidden; }
+.acc-trigger { width: 100%; min-height: 46px; padding: 11px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; font-size: 13.5px; font-weight: 600; color: var(--ink); }
+.acc-trigger .chev { color: var(--ink-3); flex: none; transition: transform 220ms var(--ease-out); }
+.acc-item.open .acc-trigger .chev { transform: rotate(180deg); }
+.acc-content { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 240ms var(--ease-out); }
+.acc-item.open .acc-content { grid-template-rows: 1fr; }
+.acc-inner { overflow: hidden; }
+.acc-body { padding: 0 14px 14px; font-size: 13px; line-height: 1.62; color: var(--ink-2); }
+.acc-body ul { margin-top: 6px; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+
+.mix-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; align-items: center; }
+.donut-wrap { position: relative; width: 220px; height: 220px; margin: 0 auto; }
+.donut-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; pointer-events: none; padding: 20px; }
+.donut-center-label { font-size: 12px; color: var(--ink-3); }
+.donut-center-val { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); margin-top: 2px; }
+.donut-center-sub { font-size: 11.5px; color: var(--ink-2); margin-top: 2px; }
+.mix-list { display: flex; flex-direction: column; gap: 5px; }
+.mix-row {
+  width: 100%; min-height: 42px; padding: 7px 10px; border-radius: 12px;
+  display: grid; grid-template-columns: 10px minmax(0, 1fr) auto auto; align-items: center; gap: 10px;
+  text-align: left; border: 1px solid transparent; transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out);
+}
+.mix-row.selected { background: var(--glass-soft); border-color: var(--glass-border); }
+.mix-dot { width: 10px; height: 10px; border-radius: 50%; }
+.mix-name { font-size: 13px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mix-ret { font-size: 12px; font-weight: 600; white-space: nowrap; }
+.mix-weight { font-size: 13px; font-weight: 700; color: var(--ink); min-width: 50px; text-align: right; }
+
+.stat-grid-4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+
+.table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.data-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.data-table th {
+  text-align: left; padding: 10px 9px; font-size: 11.5px; font-weight: 600; color: var(--ink-3);
+  border-bottom: 1px solid var(--glass-border); white-space: nowrap;
+}
+.data-table th.sortable { cursor: pointer; user-select: none; }
+.data-table th.sortable:hover { color: var(--ink); }
+.data-table td { padding: 10px 9px; border-bottom: 1px solid var(--hairline); color: var(--ink-2); white-space: nowrap; }
+.data-table th.num, .data-table td.num { text-align: right; }
+.data-table tr:last-child td { border-bottom: 0; }
+.ticker-main { color: var(--ink); font-weight: 700; font-size: 13px; }
+.ticker-sub { color: var(--ink-3); font-size: 11px; max-width: 170px; overflow: hidden; text-overflow: ellipsis; }
+
+.search-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.search-input-wrap { position: relative; flex: 1 1 200px; min-width: 0; }
+.search-input-wrap svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--ink-3); pointer-events: none; }
+.search-input {
+  width: 100%; min-height: 40px; padding: 0 12px 0 36px; border-radius: 12px;
+  background: var(--glass-soft); border: 1px solid var(--glass-border); color: var(--ink); font-size: 13px;
+}
+.search-input::placeholder { color: var(--ink-3); }
+
+.archive-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.archive-card {
+  width: 100%; text-align: left; padding: 16px; border-radius: var(--r-lg);
+  background: var(--glass-soft); border: 1px solid var(--hairline);
+  display: flex; flex-direction: column; gap: 7px;
+  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), transform 140ms var(--ease-out);
+}
+.archive-card:active { transform: scale(0.99); }
+.archive-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.archive-date { font-size: 13px; font-weight: 700; color: var(--ink); }
+.archive-ret { font-size: 13.5px; font-weight: 700; }
+.archive-headline { font-size: 14px; font-weight: 600; color: var(--ink); line-height: 1.4; }
+.archive-sub { font-size: 12px; color: var(--ink-2); }
+.mini-tag { font-size: 11px; font-weight: 600; color: var(--ink-2); background: var(--seg-bg); padding: 2px 8px; border-radius: var(--r-pill); }
+
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 120; background: var(--scrim);
+  display: flex; align-items: flex-end; justify-content: center; opacity: 0; pointer-events: none;
+  transition: opacity 220ms var(--ease-out); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.modal-backdrop.open { opacity: 1; pointer-events: auto; }
+.modal-sheet {
+  width: 100%; max-width: 780px; max-height: min(88dvh, 780px); display: flex; flex-direction: column;
+  border-radius: 24px 24px 0 0; background: var(--modal-bg); border: 1px solid var(--glass-border); border-bottom: 0;
+  box-shadow: var(--shadow-modal); transform: translateY(100%); transition: transform 320ms var(--ease-drawer);
+  padding-bottom: var(--safe-bottom);
+}
+.modal-backdrop.open .modal-sheet { transform: translateY(0); }
+.sheet-handle { width: 40px; height: 4px; border-radius: 99px; background: var(--glass-border); margin: 10px auto 2px; flex: none; }
+.modal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px 12px; border-bottom: 1px solid var(--hairline); flex: none; }
+.modal-title { font-size: 16px; font-weight: 700; color: var(--ink); }
+.modal-body { padding: 18px 20px 24px; overflow-y: auto; -webkit-overflow-scrolling: touch; min-height: 0; }
+.compare-controls { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin-bottom: 16px; }
+.field-label { display: block; font-size: 12px; font-weight: 600; color: var(--ink-3); margin-bottom: 5px; }
+.select-field { width: 100%; min-height: 42px; padding: 0 12px; border-radius: 12px; background: var(--glass-soft); border: 1px solid var(--glass-border); color: var(--ink); font-size: 13px; font-weight: 600; }
+.select-field option { background: #141c2e; color: #eef3fb; }
+html[data-theme="light"] .select-field option { background: #ffffff; color: #0f1b2e; }
+
+.reconcile-note {
+  margin-top: 12px; padding: 10px 13px; border-radius: 12px;
+  font-size: 12px; color: var(--ink-3); background: var(--glass-soft); border: 1px solid var(--hairline);
+}
+
+/* Floating Bottom Capsule Tab (56px, exact user spec) */
+.capsule-nav {
+  position: fixed; left: 16px; right: 16px; bottom: calc(14px + var(--safe-bottom));
+  max-width: 560px; height: 56px; margin: 0 auto; padding: 4px; border-radius: 999px;
+  background: var(--cap-bg); border: 1px solid var(--cap-border);
+  box-shadow: 0 18px 42px -12px rgba(0,0,0,0.62), inset 0 1px 0 rgba(255,255,255,0.16);
+  -webkit-backdrop-filter: blur(26px) saturate(165%); backdrop-filter: blur(26px) saturate(165%);
+  display: grid; grid-template-columns: repeat(4, 1fr); align-items: center; overflow: visible;
+  z-index: 90; touch-action: none; user-select: none; -webkit-user-select: none;
+  transform: translateY(0); opacity: 1; transition: transform 280ms var(--ease-drawer), opacity 220ms var(--ease-out);
+}
+.capsule-nav.nav-hidden { transform: translateY(calc(100% + 28px + var(--safe-bottom))); opacity: 0; pointer-events: none; }
+.capsule-indicator {
+  position: absolute; top: 4px; left: 4px; height: 48px; border-radius: 999px; background: var(--cap-active);
+  pointer-events: none; z-index: 1; will-change: transform, width, height, top;
+  transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out);
+}
+.capsule-indicator.lens {
+  background: var(--lens-bg); border: 1px solid var(--lens-border);
+  box-shadow: 0 14px 32px -6px rgba(0,0,0,0.56), inset 0 1px 0 rgba(255,255,255,0.28);
+  -webkit-backdrop-filter: blur(18px) saturate(180%); backdrop-filter: blur(18px) saturate(180%);
+}
+.capsule-btn { position: relative; z-index: 2; height: 48px; border-radius: 999px; display: grid; place-items: center; color: var(--cap-icon); cursor: pointer; }
+.capsule-btn[aria-selected="true"] { color: var(--cap-icon-active); }
+.capsule-btn svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; will-change: transform; transform-origin: center; }
+
+.toast {
+  position: fixed; top: calc(16px + var(--safe-top)); left: 50%; transform: translateX(-50%) translateY(-14px);
+  z-index: 200; padding: 9px 16px; border-radius: var(--r-pill); background: var(--tooltip-bg); color: var(--tooltip-ink);
+  font-size: 13px; font-weight: 600; box-shadow: 0 12px 30px -10px rgba(0,0,0,0.45);
+  opacity: 0; pointer-events: none; transition: opacity 200ms var(--ease-out), transform 220ms var(--ease-out); white-space: nowrap;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+@media (max-width: 480px) {
+  :root { --nav-pad-bottom: 100px; }
+  .card { padding: 16px; border-radius: 20px; }
+  .hero-brief { padding: 18px; }
+  .hero-headline { font-size: 19px; }
+  .kpi-val { font-size: 16.5px; }
+  .compare-controls { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (min-width: 768px) {
+  .app-shell { padding: 20px calc(24px + var(--safe-right)) calc(var(--nav-pad-bottom) + var(--safe-bottom)) calc(24px + var(--safe-left)); }
+  .hide-mobile { display: inline-flex; }
+  .kpi-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .stat-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .market-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .insight-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .split-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mix-layout { grid-template-columns: 240px minmax(0, 1fr); gap: 24px; }
+  .archive-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .chart-stage { height: 276px; }
+  .chart-stage.tall { height: 356px; }
+  .modal-backdrop { align-items: center; padding: 24px; }
+  .modal-sheet { border-radius: 24px; border-bottom: 1px solid var(--glass-border); transform: translateY(10px) scale(0.96); padding-bottom: 0; }
+  .modal-backdrop.open .modal-sheet { transform: translateY(0) scale(1); }
+  .sheet-handle { display: none; }
+}
+
+@media (min-width: 1100px) {
+  .app-shell { padding: 24px 32px 104px; }
+  .desktop-nav { display: inline-flex; }
+  .bento-home { grid-template-columns: minmax(0, 1.38fr) minmax(360px, 0.86fr); align-items: start; gap: 18px; }
+  .hero-headline { font-size: 23px; }
+  .market-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .archive-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+:root[data-theme="light"] .card,
+:root[data-theme="light"] .topbar {
+  backdrop-filter: blur(32px) saturate(215%);
+  -webkit-backdrop-filter: blur(32px) saturate(215%);
+  box-shadow: 0 14px 34px -18px rgba(20, 52, 118, 0.18), 0 0 0 1px rgba(15, 35, 75, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.96), inset 0 -1px 0 rgba(255, 255, 255, 0.36);
+}
+:root[data-theme="light"] .mkt-item,
+:root[data-theme="light"] .kpi-cell,
+:root[data-theme="light"] .insight-card,
+:root[data-theme="light"] .archive-card {
+  background: rgba(255, 255, 255, 0.26);
+  border-color: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 2px 10px -4px rgba(15, 35, 75, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+:root[data-theme="light"] .capsule-nav {
+  background: rgba(24, 30, 44, 0.62);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+.mkt-item.macro-wide { grid-column: 1 / -1; }
+.mkt-subnote { font-size: 10.5px; color: var(--ink-3); margin-top: 3px; line-height: 1.35; }
+.mkt-ext-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.mkt-ext-link:hover { text-decoration: underline; }
+.mkt-source-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--hairline); font-size: 11px; color: var(--ink-3); }
+.contrib-scroll {
+  max-height: none;
+  overflow: visible;
+}
+.contrib-scroll.expanded {
+  max-height: 460px; /* ~10 rows visible */
+  overflow-y: auto;
+  padding-right: 4px;
+  scrollbar-width: thin;
+}
+.contrib-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.mix-dual-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.mix-mobile-seg { display: inline-flex; }
+.mix-panel { min-width: 0; }
+.mix-panel.mobile-hidden { display: none; }
+.mix-panel-title { font-size: 14px; font-weight: 700; color: var(--ink); margin: 0 0 10px; }
+@media (min-width: 768px) {
+  .mix-dual-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .mix-mobile-seg { display: none !important; }
+  .mix-panel.mobile-hidden { display: block !important; }
+  .mix-panel + .mix-panel { border-left: 1px solid var(--hairline); padding-left: 18px; }
+}
+.mix-bottom-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 16px; }
+@media (min-width: 1024px) {
+  .mix-bottom-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+
+/* === FINAL SIDEBAR NAV (>=768px Web & Tablet) === */
+.sidebar-nav { display: none; }
+.sidebar-brand { display: flex; align-items: center; gap: 10px; padding: 4px 6px 14px; border-bottom: 1px solid var(--hairline); margin-bottom: 12px; }
+.sidebar-brand .brand-mark { width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0; }
+.sidebar-brand .brand-title { font-size: 14px; font-weight: 700; color: var(--ink); line-height: 1.2; }
+.sidebar-brand .brand-sub { font-size: 11px; color: var(--ink-3); margin-top: 2px; }
+.sidebar-links { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.sidebar-btn {
+  appearance: none; border: 0; background: transparent; width: 100%;
+  display: flex; align-items: center; gap: 11px;
+  padding: 10px 12px; border-radius: 12px;
+  color: var(--ink-2); font-size: 13.5px; font-weight: 600;
+  cursor: pointer; text-align: left;
+  transition: background 160ms var(--ease-out), color 160ms var(--ease-out), transform 140ms var(--ease-out);
+}
+.sidebar-btn svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+.sidebar-btn:active { transform: scale(0.98); }
+.sidebar-btn[aria-selected="true"] {
+  background: var(--seg-active);
+  color: var(--ink);
+  box-shadow: 0 2px 10px -4px rgba(0,0,0,0.22), inset 0 1px 0 var(--glass-highlight);
+}
+.sidebar-footer {
+  display: flex; flex-direction: column; gap: 6px;
+  padding-top: 12px; border-top: 1px solid var(--hairline); margin-top: 12px;
+}
+.sidebar-util {
+  appearance: none; border: 1px solid var(--glass-border); background: var(--glass-soft);
+  width: 100%; display: flex; align-items: center; gap: 9px;
+  padding: 9px 12px; border-radius: 11px;
+  color: var(--ink-2); font-size: 12.5px; font-weight: 600; cursor: pointer;
+  transition: background 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+.sidebar-util:hover { background: var(--hover-bg); color: var(--ink); }
+.sidebar-util svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+:root[data-theme="light"] .sidebar-nav {
+  backdrop-filter: blur(32px) saturate(215%);
+  -webkit-backdrop-filter: blur(32px) saturate(215%);
+  box-shadow: 0 14px 34px -18px rgba(20, 52, 118, 0.18), 0 0 0 1px rgba(15, 35, 75, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+}
+.mobile-only-date { display: block; }
+@media (min-width: 768px) {
+  .desktop-nav { display: none !important; }
+  .capsule-nav { display: none !important; }
+  .topbar { display: none !important; }
+  .app-shell {
+    max-width: 1440px;
+    display: grid;
+    grid-template-columns: 204px minmax(0, 1fr);
+    gap: 20px;
+    padding: 20px 24px 36px;
+    align-items: start;
+  }
+  .sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 20px;
+    min-height: calc(100dvh - 40px);
+    padding: 16px 12px;
+    border-radius: 22px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-card);
+    backdrop-filter: blur(26px) saturate(180%);
+    -webkit-backdrop-filter: blur(26px) saturate(180%);
+  }
+}
+@media (min-width: 1100px) {
+  .app-shell {
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 24px;
+    padding: 24px 28px 40px;
+  }
+}
+.fomc-probs { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 11px; color: var(--ink-2); margin-top: 4px; }
+.fomc-probs b { color: var(--ink); font-weight: 600; }
+.trend-sub-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+@media (min-width: 1024px) {
+  .trend-sub-grid { grid-template-columns: minmax(0, 1fr); }
+}
+/* Mobile recent daily log compact style */
+.log-row-main { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 4px; border-bottom: 1px solid var(--hairline); font-size: 13px; }
+.log-row-main:last-child { border-bottom: 0; }
+.log-date { color: var(--ink-2); font-variant-numeric: tabular-nums; font-weight: 600; }
+.log-delta { font-variant-numeric: tabular-nums; font-weight: 700; text-align: right; }
+.desktop-log-wrap { display: block; }
+.mobile-log-wrap { display: none; }
+@media (max-width: 767px) {
+  .desktop-log-wrap { display: none; }
+  .mobile-log-wrap { display: block; }
+}
+.val-pos { color: var(--pos) !important; font-weight: 600; }
+.val-neg { color: var(--neg) !important; font-weight: 600; }
+
+
+/* Prevent KRW '원' orphan wrap inside hero KPI cards */
+.kpi-val { white-space: nowrap; font-variant-numeric: tabular-nums; font-size: clamp(15px, 1.35vw, 18.5px); letter-spacing: -0.02em; }
+.kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+@media (min-width: 1420px) {
+  .kpi-strip { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+}
+
+
+/* 52-week high proximity mini hairline meter (clean & scannable) */
+.h52-row {
+  display: flex; align-items: center; gap: 7px; margin-top: 3px;
+  font-size: 11px; color: var(--ink-3); font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.h52-sec { color: var(--ink-3); flex-shrink: 0; }
+.h52-dot { opacity: 0.45; }
+.h52-price { color: var(--ink-2); font-weight: 600; flex-shrink: 0; }
+.h52-bar {
+  position: relative; width: 46px; height: 3.5px;
+  border-radius: 999px; background: var(--seg-bg);
+  overflow: hidden; flex-shrink: 0;
+}
+.h52-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px; }
+.h52-fill.near { background: var(--pos); opacity: 0.85; }
+.h52-fill.mid { background: var(--warn); opacity: 0.85; }
+.h52-fill.deep { background: var(--neg); opacity: 0.85; }
+.h52-pct { font-weight: 600; flex-shrink: 0; }
+.h52-pct.near { color: var(--pos); }
+.h52-pct.mid { color: var(--warn); }
+.h52-pct.deep { color: var(--neg); }
+@media (max-width: 480px) {
+  .h52-bar { width: 32px; }
+  .h52-row { gap: 5px; font-size: 10.5px; }
+  .contrib-row { grid-template-columns: minmax(0, 1.4fr) minmax(44px, 0.75fr) 68px; gap: 6px; }
+}
+
+</style>
+</head>
+<body>
+<div class="ambient" aria-hidden="true">
+  <span class="a1"></span>
+  <span class="a2"></span>
+  <span class="a3"></span>
+</div>
+
+<div class="app-shell">
+  <aside class="sidebar-nav" aria-label="사이드 내비게이션">
+    <div class="sidebar-brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19h16"/><path d="M4 15l5-5 4 3 7-7"/><path d="M16 6h4v4"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">포트폴리오 브리핑</div>
+        <div class="brand-sub" id="sidebarSub">데이터 연결 대기</div>
+      </div>
+    </div>
+    <nav class="sidebar-links" aria-label="주요 화면">
+      <button type="button" class="sidebar-btn" data-view-trigger="home" aria-selected="true">
+        <svg viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+        <span>브리핑</span>
+      </button>
+      <button type="button" class="sidebar-btn" data-view-trigger="trend" aria-selected="false">
+        <svg viewBox="0 0 24 24"><path d="M4 19h16"/><path d="M4 15l5-5 4 3 7-7"/><path d="M16 6h4v4"/></svg>
+        <span>추이</span>
+      </button>
+      <button type="button" class="sidebar-btn" data-view-trigger="mix" aria-selected="false">
+        <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5a9 9 0 0 1 5.5 5.5H15z"/></svg>
+        <span>배분</span>
+      </button>
+      <button type="button" class="sidebar-btn" data-view-trigger="archive" aria-selected="false">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/><circle cx="19" cy="17" r="2"/></svg>
+        <span>월별</span>
+      </button>
+    </nav>
+    <div class="sidebar-footer">
+      <button type="button" class="sidebar-util" id="btnCompareSide" aria-label="월별 비교 열기">
+        <svg viewBox="0 0 24 24"><path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg>
+        <span>월별 비교</span>
+      </button>
+      <button type="button" class="sidebar-util" id="btnConfigSide" aria-label="API 연결 설정"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.41 1.09H21a2 2 0 1 1 0 4h-.09c-.64.07-1.15.49-1.51 1.09z"/></svg><span>API 설정</span></button>
+      <button type="button" class="sidebar-util" id="btnThemeSide" aria-label="라이트/다크 테마 전환">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <span>테마 전환</span>
+      </button>
+    </div>
+  </aside>
+
+  <header class="topbar">
+    <div class="brand-group">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19h16"/><path d="M4 15l5-5 4 3 7-7"/><path d="M16 6h4v4"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <div class="brand-title-row">
+          <span class="brand-title">포트폴리오 브리핑</span>
+          <span class="live-tag" id="connTag"><i></i>연결 대기</span>
+        </div>
+        <div class="brand-sub" id="topbarSub">데이터 연결 대기</div>
+      </div>
+    </div>
+
+
+
+    <div class="top-actions">
+      <button type="button" class="action-btn" id="btnCompare" aria-label="월별 비교 열기">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg>
+        <span class="hide-mobile">월별 비교</span>
+      </button>
+      <button type="button" class="icon-btn" id="btnTheme" aria-label="라이트/다크 테마 전환" title="테마 전환 (T)">
+        <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- VIEW 1: 브리핑 -->
+    <section id="view-home" class="view-panel active" role="tabpanel" aria-label="브리핑 요약">
+      <div class="bento-home">
+        <div class="stack-col">
+          <article class="card hero-brief">
+            <div class="hero-top-meta">
+              <span class="regime-badge" id="heroRegime">실데이터 스냅샷</span>
+              <span class="hero-date-note" id="heroDateNote"></span>
+            </div>
+            <h1 class="hero-headline" id="heroHeadline"></h1>
+            <p class="hero-summary" id="heroSummary"></p>
+            <div class="kpi-strip" id="heroKpis"></div>
+          </article>
+
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">포트폴리오 자산 추이</h2>
+                
+              </div>
+              <div class="chart-controls">
+                <div class="seg" role="tablist" aria-label="차트 기간" id="homeRangeSeg"></div>
+              </div>
+            </div>
+            <div class="chart-stage" id="homeChartStage">
+              <svg class="chart-svg" id="homeChartSvg" aria-label="포트폴리오 총자산 추이 차트"></svg>
+              <div class="chart-tooltip" id="homeChartTip" role="status" aria-live="polite"></div>
+            </div>
+            <div class="chart-legend">
+              <div class="legend-items">
+                <span class="legend-item"><span class="legend-line"></span>평가총액 (원화)</span>
+              </div>
+              <span id="homeChartMeta"></span>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">핵심 체크포인트</h2>
+                
+              </div>
+            </div>
+            <div class="insight-grid" id="homeCheckpoints"></div>
+          </section>
+        </div>
+
+        <div class="stack-col">
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">시장 컨텍스트</h2>
+                <p class="card-sub">Portfolio 탭 지표 + 주요 금리·FOMC</p>
+              </div>
+            </div>
+            <div class="market-grid" id="homeMarketGrid"></div>
+            <div class="mkt-source-row"><span>시트 외 시장 데이터 · Cboe/보도 기준</span><a class="mkt-ext-link" href="https://www.cmegroup.com/markets/interest-rates/cme-fedwatch-tool?redirect=/trading/interest-rates/countdown-to-fomc.html" target="_blank" rel="noopener noreferrer">CME FedWatch ↗</a></div>
+          </section>
+
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">핵심 요약 노트</h2>
+                <p class="card-sub" id="latestEdMeta" style="display:none;"></p>
+              </div>
+            </div>
+            <div class="accordion-list" id="homeAccordion"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: 추이 -->
+    <section id="view-trend" class="view-panel" role="tabpanel" aria-label="브리핑 추이 상세">
+      <div class="stack-col">
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <h1 class="card-title" style="font-size:18px;">자산 추이</h1>
+            </div>
+            <div class="chart-controls">
+              <div class="seg" role="tablist" aria-label="지표 전환" id="trendMetricSeg">
+                <button type="button" data-metric="v" class="active">평가총액 (v)</button>
+                <button type="button" data-metric="p">평가손익 (p)</button>
+              </div>
+              <div class="seg" role="tablist" aria-label="추이 기간" id="trendRangeSeg"></div>
+            </div>
+          </div>
+          <div class="stat-grid-4" id="trendStats"></div>
+          <div class="chart-stage tall" id="trendChartStage">
+            <svg class="chart-svg" id="trendChartSvg" aria-label="상세 포트폴리오 추이 차트"></svg>
+            <div class="chart-tooltip" id="trendChartTip" role="status" aria-live="polite"></div>
+          </div>
+          <div class="chart-legend">
+            <div class="legend-items">
+              <span class="legend-item"><span class="legend-line"></span><span id="trendLegendLabel">평가총액 (KRW)</span></span>
+            </div>
+            <span id="trendRangeSpan" style="display:none;"></span>
+          </div>
+        </section>
+
+        <section class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">오늘의 일수익</h2>
+                <p class="card-sub" id="homeContribSub">상위 3 · 하위 3 (금액 기준)</p>
+              </div>
+              <div class="contrib-controls">
+                <div class="seg" role="tablist" aria-label="기준 전환" id="homeContribModeSeg">
+                  <button type="button" data-cmode="amt" class="active">금액</button>
+                  <button type="button" data-cmode="pct">수익률</button>
+                </div>
+                <button type="button" class="toggle-chip" id="btnHomeContribExpand">전체 보기</button>
+              </div>
+            </div>
+            <div class="contrib-scroll" id="homeContribScroll">
+              <div class="contrib-list" id="homeContribList"></div>
+            </div>
+          </section>
+
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Watchlist</h2>
+              <p class="card-sub" id="watchlistSub">고변동·주요 변동 종목 (대표 6개)</p>
+            </div>
+            <button type="button" class="toggle-chip" id="btnWatchlistExpand">전체 보기</button>
+          </div>
+          <div class="contrib-scroll" id="watchlistScroll">
+            <div class="contrib-list" id="watchlistList"></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">최근 일별 추이 로그</h2>
+            </div>
+          </div>
+          <div class="desktop-log-wrap">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>일자</th>
+                    <th class="num">평가총액</th>
+                    <th class="num">평가손익</th>
+                    <th class="num">전일 대비 (금액 · 비율)</th>
+                  </tr>
+                </thead>
+                <tbody id="trendTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="mobile-log-wrap" id="trendMobileLog"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- VIEW 3: 종목·배분 -->
+    <!-- VIEW 3: 종목·배분 -->
+    <section id="view-mix" class="view-panel" role="tabpanel" aria-label="종목 및 섹터 배분">
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h1 class="card-title" style="font-size:18px;">섹터·테마 배분</h1>
+            <p class="card-sub">항목을 누르면 비중과 누적수익률이 강조됩니다</p>
+          </div>
+          <div class="seg mix-mobile-seg" role="tablist" aria-label="배분 기준" id="mixGroupSeg">
+            <button type="button" data-group="sector2" class="active">테마별</button>
+            <button type="button" data-group="sector1">산업별</button>
+          </div>
+        </div>
+        <div class="mix-dual-grid">
+          <div class="mix-panel" id="mixPanelTheme">
+            <h2 class="mix-panel-title">테마별</h2>
+            <div class="mix-layout">
+              <div class="donut-wrap">
+                <svg id="mixDonutThemeSvg" viewBox="0 0 220 220" width="220" height="220" aria-label="테마별 배분 도넛 차트"></svg>
+                <div class="donut-center">
+                  <span class="donut-center-label" id="donutThemeLabel">테마별 합계</span>
+                  <span class="donut-center-val" id="donutThemeVal">100.0%</span>
+                  <span class="donut-center-sub" id="donutThemeSub"></span>
+                </div>
+              </div>
+              <div class="mix-list" id="mixThemeList"></div>
+            </div>
+          </div>
+
+          <div class="mix-panel mobile-hidden" id="mixPanelSector">
+            <h2 class="mix-panel-title">산업별</h2>
+            <div class="mix-layout">
+              <div class="donut-wrap">
+                <svg id="mixDonutSectorSvg" viewBox="0 0 220 220" width="220" height="220" aria-label="산업별 배분 도넛 차트"></svg>
+                <div class="donut-center">
+                  <span class="donut-center-label" id="donutSectorLabel">산업별 합계</span>
+                  <span class="donut-center-val" id="donutSectorVal">100.0%</span>
+                  <span class="donut-center-sub" id="donutSectorSub"></span>
+                </div>
+              </div>
+              <div class="mix-list" id="mixSectorList"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- VIEW 4: 회차 -->
+    <section id="view-archive" class="view-panel" role="tabpanel" aria-label="월별 리뷰 아카이브">
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h1 class="card-title" style="font-size:18px;">월별 투자 리뷰</h1>
+            <p class="card-sub">2021-07 ~ 2026-12 총 66개월 기록</p>
+          </div>
+          <button type="button" class="action-btn primary" id="btnCompareArchive">두 달 비교</button>
+        </div>
+        <div class="archive-list" id="archiveList"></div>
+      </section>
+    </section>
+  </main>
+</div>
+
+<!-- 56px Floating Bottom Capsule Tab (exact user spec) -->
+<nav class="capsule-nav" id="capsuleNav" aria-label="하단 탭 내비게이션">
+  <div class="capsule-indicator" id="capsuleIndicator" aria-hidden="true"></div>
+  <button type="button" class="capsule-btn" data-index="0" data-view="home" aria-label="브리핑 요약" aria-selected="true">
+    <svg viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+  </button>
+  <button type="button" class="capsule-btn" data-index="1" data-view="trend" aria-label="포트폴리오 추이" aria-selected="false">
+    <svg viewBox="0 0 24 24"><path d="M4 19h16"/><path d="M4 15l5-5 4 3 7-7"/><path d="M16 6h4v4"/></svg>
+  </button>
+  <button type="button" class="capsule-btn" data-index="2" data-view="mix" aria-label="종목 및 섹터 배분" aria-selected="false">
+    <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5a9 9 0 0 1 5.5 5.5H15z"/></svg>
+  </button>
+  <button type="button" class="capsule-btn" data-index="3" data-view="archive" aria-label="월별 투자 리뷰" aria-selected="false">
+    <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/><circle cx="19" cy="17" r="2"/></svg>
+  </button>
+</nav>
+
+<!-- Compare Modal -->
+<div class="modal-backdrop" id="compareModal" role="dialog" aria-modal="true" aria-labelledby="compareTitle" aria-hidden="true">
+  <div class="modal-sheet">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="modal-head">
+      <h2 class="modal-title" id="compareTitle">월별 성과 비교 (Monthly review)</h2>
+      <button type="button" class="icon-btn" data-close-modal="compareModal" aria-label="비교 창 닫기">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="compare-controls">
+        <div>
+          <label class="field-label" for="compareA">기준 월 (A)</label>
+          <select id="compareA" class="select-field"></select>
+        </div>
+        <div>
+          <label class="field-label" for="compareB">비교 월 (B)</label>
+          <select id="compareB" class="select-field"></select>
+        </div>
+      </div>
+      <div id="compareContent"></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- API Config Modal (GitHub Pages Production) -->
+<div class="modal-backdrop" id="configModal" role="dialog" aria-modal="true" aria-labelledby="configTitle" aria-hidden="true">
+  <div class="modal-sheet">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="modal-head">
+      <h2 class="modal-title" id="configTitle">API 연결 설정</h2>
+      <button type="button" class="icon-btn" data-close-modal="configModal" aria-label="설정 창 닫기">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <p class="card-sub" style="margin-bottom:14px;">개인 자산 데이터·토큰은 코드나 저장소에 포함되지 않으며, 이 브라우저의 <code>localStorage</code>에만 저장됩니다.</p>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div>
+          <label class="field-label" for="apiUrlInput">API 엔드포인트 (Cloudflare Worker / GAS 웹앱 URL)</label>
+          <input type="url" id="apiUrlInput" class="search-input" style="padding-left:12px;" placeholder="https://your-worker.example.workers.dev/api/brief">
+        </div>
+        <div>
+          <label class="field-label" for="apiTokenInput">접속 토큰 (선택 — Worker SSO 사용 시 비워두세요)</label>
+          <input type="password" id="apiTokenInput" class="search-input" style="padding-left:12px;" placeholder="공유 토큰 입력">
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:4px;">
+          <button type="button" class="action-btn" id="btnClearConfig">초기화</button>
+          <button type="button" class="action-btn primary" id="btnSaveConfig">저장 후 불러오기</button>
+        </div>
+      </div>
+      <div class="card-sub" id="apiStatusText" style="margin-top:12px;"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  'use strict';
+  let DATA = {
+    summary: {
+      date: '',
+      dateLabel: '데이터 연결 대기 중',
+      totalKrw: 0,
+      dailyPnlKrw: 0,
+      dailyPct: 0,
+      totalPnlKrw: 0,
+      totalRetKrwPct: 0,
+      totalRetUsdPct: 0,
+      totalValUsd: 0,
+      stockValUsd: 0,
+      investedUsd: 0,
+      cashUsd: 0,
+      cashKrw: 0,
+      fx: 0,
+      historyStart: '',
+      historyEnd: '',
+      historyTotalDays: 0,
+      totalReturnPct: 0,
+      spReturnPct: 0,
+      monthlyAvgPnl: 0,
+      market: [],
+      macro: null
+    },
+    holdings: [],
+    sector1: [],
+    sector2: [],
+    trend: [],
+    monthly: []
+  };
+  let S = DATA.summary;
+  let HOLDINGS = DATA.holdings;
+  let TREND = DATA.trend;
+  let MONTHLY = DATA.monthly.slice().reverse();
+
+  const state = {
+    view: 'home',
+    range: '6M',
+    trendMetric: 'v',
+    mixGroup: 'sector2',
+    selectedThemeIdx: -1,
+    selectedSectorIdx: -1,
+    contribMode: 'amt',
+    homeContribExpanded: false,
+    mixContribExpanded: false,
+    watchlistExpanded: false,
+    holdingFilter: 'all',
+    holdingQuery: '',
+    sortKey: 'valUsd',
+    sortDir: 'desc',
+    theme: 'dark'
+  };
+
+  const RANGES = ['1M', '3M', '6M', 'YTD', 'ALL'];
+  const VIEW_ORDER = ['home', 'trend', 'mix', 'archive'];
+  const MIX_COLORS = ['var(--mix-1)', 'var(--mix-2)', 'var(--mix-3)', 'var(--mix-4)', 'var(--mix-5)', 'var(--mix-6)', 'var(--mix-7)', 'var(--mix-8)'];
+
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+  const fmtKrw = n => `${Math.round(n).toLocaleString('ko-KR')}원`;
+  const fmtKrwSigned = n => `${n < 0 ? '▵' : ''}${Math.abs(Math.round(n)).toLocaleString('ko-KR')}원`;
+  const fmtKrwShort = n => {
+    const abs = Math.abs(n);
+    const sign = n < 0 ? '▵' : '';
+    if (abs >= 1e8) return `${sign}${(abs / 1e8).toFixed(2)}억원`;
+    if (abs >= 1e4) return `${sign}${Math.round(abs / 1e4).toLocaleString('ko-KR')}만원`;
+    return `${sign}${Math.round(abs).toLocaleString('ko-KR')}원`;
+  };
+  const fmtUsd = n => `$${n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  const fmtUsdSigned = n => `${n < 0 ? '▵' : ''}$${Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  const fmtPct = (n, d = 2) => `${n < 0 ? '▵' : ''}${Math.abs(n).toFixed(d)}%`;
+  const toneClass = n => (n > 0 ? 'pos' : n < 0 ? 'neg' : '');
+  const escapeHtml = s => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+
+  function chipIcon(tone) {
+    if (tone === 'pos') return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/></svg>';
+    if (tone === 'neg') return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/></svg>';
+    if (tone === 'warn') return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 2.5"/></svg>';
+    return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>';
+  }
+
+  function filterTrendByRange(range) {
+    if (!TREND.length) return [];
+    const last = TREND[TREND.length - 1];
+    const lastTime = Date.parse(last.d + 'T00:00:00Z');
+    let cutoff = 0;
+    if (range === '1M') cutoff = lastTime - 31 * 86400000;
+    else if (range === '3M') cutoff = lastTime - 92 * 86400000;
+    else if (range === '6M') cutoff = lastTime - 183 * 86400000;
+    else if (range === 'YTD') cutoff = Date.parse('2026-01-01T00:00:00Z');
+    else return TREND.slice();
+    const res = TREND.filter(pt => Date.parse(pt.d + 'T00:00:00Z') >= cutoff);
+    return res.length >= 2 ? res : TREND.slice(-10);
+  }
+
+  function renderRangeSegs() {
+    const m = RANGES.map(r => `<button type="button" data-range="${r}" class="${state.range === r ? 'active' : ''}" role="tab" aria-selected="${state.range === r}">${r}</button>`).join('');
+    $('#homeRangeSeg').innerHTML = m;
+    $('#trendRangeSeg').innerHTML = m;
+  }
+
+  const chartBindings = {};
+  function drawTrendChart({ svgId, stageId, tipId, series, metric }) {
+    const svg = document.getElementById(svgId);
+    const stage = document.getElementById(stageId);
+    const tip = document.getElementById(tipId);
+    if (!svg || !stage || !series.length) return;
+
+    const rect = stage.getBoundingClientRect();
+    const W = Math.max(280, Math.round(rect.width || 640));
+    const H = Math.max(190, Math.round(rect.height || 260));
+    const padL = W < 420 ? 52 : 62;
+    const padR = 14;
+    const padT = 18;
+    const padB = 30;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+
+    const key = metric === 'p' ? 'p' : 'v';
+    const vals = series.map(pt => pt[key]);
+    let minV = Math.min(...vals), maxV = Math.max(...vals);
+    const span = Math.max(1, maxV - minV);
+    minV -= span * 0.1;
+    maxV += span * 0.1;
+
+    const xOf = i => padL + (series.length === 1 ? plotW / 2 : (i / (series.length - 1)) * plotW);
+    const yOf = v => padT + (1 - (v - minV) / (maxV - minV)) * plotH;
+
+    let gridSvg = '';
+    for (let t = 0; t <= 4; t++) {
+      const val = minV + ((maxV - minV) * t) / 4;
+      const y = yOf(val).toFixed(1);
+      gridSvg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--chart-grid)" stroke-width="1"/>`;
+      gridSvg += `<text x="${padL - 8}" y="${(+y + 4).toFixed(1)}" text-anchor="end" fill="var(--ink-3)" font-size="11">${fmtKrwShort(val)}</text>`;
+    }
+
+    const xCount = W < 420 ? 3 : W < 700 ? 4 : 6;
+    let xSvg = '';
+    for (let k = 0; k < xCount; k++) {
+      const idx = Math.round((k / (xCount - 1)) * (series.length - 1));
+      const anchor = k === 0 ? 'start' : k === xCount - 1 ? 'end' : 'middle';
+      xSvg += `<text x="${xOf(idx).toFixed(1)}" y="${H - 8}" text-anchor="${anchor}" fill="var(--ink-3)" font-size="11">${series[idx].d.slice(2).replace(/-/g, '.')}</text>`;
+    }
+
+    const linePath = series.map((pt, i) => `${i === 0 ? 'M' : 'L'}${xOf(i).toFixed(1)},${yOf(pt[key]).toFixed(1)}`).join(' ');
+    const areaPath = `${linePath} L${xOf(series.length - 1).toFixed(1)},${(padT + plotH).toFixed(1)} L${xOf(0).toFixed(1)},${(padT + plotH).toFixed(1)} Z`;
+    const gradId = `${svgId}_g`;
+    const lastIdx = series.length - 1;
+
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.innerHTML = `
+      <defs>
+        <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="var(--accent-line)" stop-opacity="0.26"/>
+          <stop offset="100%" stop-color="var(--accent-line)" stop-opacity="0.0"/>
+        </linearGradient>
+      </defs>
+      ${gridSvg}
+      ${xSvg}
+      <path d="${areaPath}" fill="url(#${gradId})"/>
+      <path d="${linePath}" fill="none" stroke="var(--accent-line)" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="${xOf(lastIdx).toFixed(1)}" cy="${yOf(series[lastIdx][key]).toFixed(1)}" r="4" fill="var(--accent-line)" stroke="var(--bg-solid)" stroke-width="2"/>
+      <g class="scrub-group" style="opacity:0;pointer-events:none;">
+        <line class="scrub-line" x1="0" y1="${padT}" x2="0" y2="${padT + plotH}" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="3 3"/>
+        <circle class="scrub-dot" cx="0" cy="0" r="5" fill="var(--accent)" stroke="var(--bg-solid)" stroke-width="2"/>
+      </g>
+    `;
+
+    const scrubG = svg.querySelector('.scrub-group');
+    const scrubLine = svg.querySelector('.scrub-line');
+    const scrubDot = svg.querySelector('.scrub-dot');
+
+    function showAtClientX(clientX) {
+      const r = stage.getBoundingClientRect();
+      const frac = Math.max(0, Math.min(1, (clientX - r.left - padL) / plotW));
+      const idx = Math.round(frac * (series.length - 1));
+      const pt = series[idx];
+      const cx = xOf(idx);
+      scrubG.style.opacity = '1';
+      scrubLine.setAttribute('x1', cx.toFixed(1));
+      scrubLine.setAttribute('x2', cx.toFixed(1));
+      scrubDot.setAttribute('cx', cx.toFixed(1));
+      scrubDot.setAttribute('cy', yOf(pt[key]).toFixed(1));
+      tip.innerHTML = `
+        <div class="tt-date">${pt.d}${pt.live ? ' (시트 최신)' : ''}</div>
+        <div class="tt-main">${metric === 'p' ? fmtKrwSigned(pt.p) : fmtKrw(pt.v)}</div>
+        <div class="tt-sub">${metric === 'p' ? `총액 ${fmtKrw(pt.v)}` : `평가손익 ${fmtKrwSigned(pt.p)}`}</div>
+      `;
+      const tipW = 180;
+      let leftPos = cx - tipW / 2;
+      if (leftPos < 4) leftPos = 4;
+      if (leftPos + tipW > W - 4) leftPos = W - tipW - 4;
+      tip.style.left = `${leftPos}px`;
+      tip.classList.add('visible');
+    }
+
+    function hideTip() { scrubG.style.opacity = '0'; tip.classList.remove('visible'); }
+    chartBindings[svgId] = { showAtClientX, hideTip };
+    if (!stage.dataset.bound) {
+      stage.dataset.bound = '1';
+      stage.addEventListener('pointermove', e => { if (e.pointerType === 'touch' && !stage._touch) return; chartBindings[svgId]?.showAtClientX(e.clientX); });
+      stage.addEventListener('pointerdown', e => { stage._touch = true; chartBindings[svgId]?.showAtClientX(e.clientX); });
+      stage.addEventListener('pointerup', () => { stage._touch = false; });
+      stage.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') chartBindings[svgId]?.hideTip(); });
+      stage.addEventListener('pointercancel', () => { stage._touch = false; chartBindings[svgId]?.hideTip(); });
+    }
+  }
+
+  function renderContribBars(container, scrollEl, subEl, btnEl, mode, expanded) {
+    const valFn = h => (mode === 'pct' ? h.dayPct : h.dayPnlUsd);
+    const sorted = HOLDINGS.slice().sort((a, b) => valFn(b) - valFn(a));
+    const list = expanded ? sorted : [...sorted.slice(0, 3), ...sorted.slice(-3)];
+    const maxAbs = Math.max(mode === 'pct' ? 0.5 : 10, ...HOLDINGS.map(x => Math.abs(valFn(x))));
+    container.innerHTML = list.map(h => {
+      const v = valFn(h);
+      const pct = Math.min(50, (Math.abs(v) / maxAbs) * 50);
+      const left = v >= 0 ? 50 : 50 - pct;
+      const cls = v >= 0 ? 'pos' : 'neg';
+      const valLabel = mode === 'pct' ? fmtPct(v) : fmtUsdSigned(v);
+      return `
+        <div class="contrib-row">
+          <div class="contrib-name-wrap">
+            <div class="contrib-name">${escapeHtml(h.ticker)} · ${escapeHtml(h.company)}</div>
+            <div class="h52-row">
+              <span class="h52-sec">${escapeHtml(h.sector1)}</span>
+              <span class="h52-dot">·</span>
+              <span class="h52-price">${h.ticker.startsWith('KRX:') && h.priceKrw ? fmtKrw(h.priceKrw) : fmtUsd(h.priceUsd)}</span>
+              ${h.off52Pct !== null ? (() => {
+                const ratio = Math.max(4, Math.min(100, 100 + h.off52Pct));
+                const depth = h.off52Pct >= -10 ? 'near' : (h.off52Pct >= -25 ? 'mid' : 'deep');
+                return `<span class="h52-bar" title="52주 고점 대비 ${fmtPct(h.off52Pct, 1)}" aria-hidden="true"><span class="h52-fill ${depth}" style="width:${ratio.toFixed(1)}%"></span></span><span class="h52-pct ${depth}">${fmtPct(h.off52Pct, 1)}</span>`;
+              })() : `<span class="h52-pct">—</span>`}
+            </div>
+          </div>
+          <div class="contrib-track" aria-hidden="true">
+            <span class="contrib-mid"></span>
+            <span class="contrib-bar ${cls}" style="left:${left}%;width:${pct}%"></span>
+          </div>
+          <div class="contrib-val ${cls}">${valLabel}</div>
+        </div>
+      `;
+    }).join('');
+    if (scrollEl) scrollEl.classList.toggle('expanded', expanded);
+    if (btnEl) btnEl.textContent = expanded ? '접기' : '전체 보기';
+    if (subEl) subEl.textContent = `${expanded ? '전체 28종목' : '상위 3 · 하위 3'} (${mode === 'pct' ? '수익률 기준' : '금액 기준'})`;
+  }
+
+  function renderWatchlist() {
+    const sorted = HOLDINGS.slice().sort((a, b) => Math.abs(b.dayPct) - Math.abs(a.dayPct));
+    const expanded = state.watchlistExpanded;
+    const list = expanded ? sorted : sorted.slice(0, 6);
+    const maxAbs = Math.max(0.5, ...HOLDINGS.map(x => Math.abs(x.dayPct)));
+    $('#watchlistList').innerHTML = list.map(h => {
+      const v = h.dayPct;
+      const pct = Math.min(50, (Math.abs(v) / maxAbs) * 50);
+      const left = v >= 0 ? 50 : 50 - pct;
+      const cls = v >= 0 ? 'pos' : 'neg';
+      return `
+        <div class="contrib-row">
+          <div class="contrib-name-wrap">
+            <div class="contrib-name">${escapeHtml(h.ticker)} · ${escapeHtml(h.company)}</div>
+            <div class="contrib-cat">${escapeHtml(h.sector1)}</div>
+          </div>
+          <div class="contrib-track" aria-hidden="true">
+            <span class="contrib-mid"></span>
+            <span class="contrib-bar ${cls}" style="left:${left}%;width:${pct}%"></span>
+          </div>
+          <div class="contrib-val ${cls}">${fmtPct(v)}</div>
+        </div>
+      `;
+    }).join('');
+    $('#watchlistScroll').classList.toggle('expanded', expanded);
+    $('#btnWatchlistExpand').textContent = expanded ? '접기' : '전체 보기';
+    $('#watchlistSub').textContent = expanded ? '전체 28종목 (절대 변동률 순)' : '고변동·주요 변동 종목 (대표 6개)';
+  }
+
+  function renderHome() {
+    const upCount = HOLDINGS.filter(h => h.dayPnlUsd > 0).length;
+    const downCount = HOLDINGS.filter(h => h.dayPnlUsd < 0).length;
+    const topGain = HOLDINGS.slice().sort((a, b) => b.dayPnlUsd - a.dayPnlUsd)[0];
+    const topLoss = HOLDINGS.slice().sort((a, b) => a.dayPnlUsd - b.dayPnlUsd)[0];
+    const worstTotal = HOLDINGS.slice().sort((a, b) => a.retPct - b.retPct)[0];
+    const cashPct = (S.cashKrw / S.totalKrw * 100);
+    const etfS1 = DATA.sector1.find(x => x.name === 'ETF');
+    const techS1 = DATA.sector1.find(x => x.name === 'Technology');
+
+    $('#heroDateNote').textContent = `보유 ${HOLDINGS.length}종목 (${upCount} 상승 / ${downCount} 하락)`;
+    $('#heroRegime').textContent = S.dailyPct >= 0 ? '일간 상승 마감' : '일간 하락 마감';
+    $('#heroHeadline').innerHTML = `일수익 ${fmtKrwSigned(S.dailyPnlKrw)} (${fmtPct(S.dailyPct)}),<br>총자산 ${(S.totalKrw / 1e8).toFixed(2)}억을 기록했습니다.`;
+    $('#heroSummary').textContent = `보유 28개 종목 중 ${upCount}개가 상승하며 ${topGain.ticker}(${fmtUsdSigned(topGain.dayPnlUsd)})·나스닥(${fmtPct(DATA.summary.market[2].chg)}) 강세가 전체 수익을 견인했습니다. 원화 기준 누적 평가손익은 ${fmtKrwSigned(S.totalPnlKrw)}(${fmtPct(S.totalRetKrwPct)})이며, 현금 비중은 ${cashPct.toFixed(2)}%입니다.`;
+
+    $('#heroKpis').innerHTML = `
+      <div class="kpi-cell">
+        <div class="kpi-label">총자산 (배당 포함)</div>
+        <div class="kpi-val">${fmtKrw(S.totalKrw)}</div>
+        <div class="kpi-delta">${fmtUsd(S.totalValUsd)}</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-label">일수익금 / 일수익률</div>
+        <div class="kpi-val ${toneClass(S.dailyPnlKrw)}">${fmtKrwSigned(S.dailyPnlKrw)}</div>
+        <div class="kpi-delta ${toneClass(S.dailyPct)}">${fmtPct(S.dailyPct)}</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-label">누적 평가손익 (KRW)</div>
+        <div class="kpi-val ${toneClass(S.totalPnlKrw)}">${fmtKrwSigned(S.totalPnlKrw)}</div>
+        <div class="kpi-delta">수익률 ${fmtPct(S.totalRetKrwPct)} (USD ${fmtPct(S.totalRetUsdPct)})</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-label">현금 (CASH)</div>
+        <div class="kpi-val">${fmtUsd(S.cashUsd)}</div>
+        <div class="kpi-delta">${fmtKrw(S.cashKrw)} (${cashPct.toFixed(2)}%)</div>
+      </div>
+    `;
+
+    const macro = S.macro || {};
+    const fxChg = (typeof macro.fxDailyChgKrw === 'number' && isFinite(macro.fxDailyChgKrw)) ? macro.fxDailyChgKrw : null;
+    const fxNote = macro.fxCloseNote ? escapeHtml(macro.fxCloseNote) : '전일 대비 정보 없음';
+    const us10y = macro.us10y || null;
+    const us2y = macro.us2y || null;
+    const fomc = macro.fomc || null;
+    const macroExtras = [
+      us10y
+        ? {
+            name: '미국 10년 국채수익률',
+            value: us10y.value || '—',
+            chg: typeof us10y.chgBp === 'number' ? `${us10y.chgBp < 0 ? '▵' : ''}${Math.abs(us10y.chgBp).toFixed(1)}bp` : '—',
+            tone: typeof us10y.chgBp === 'number' ? (us10y.chgBp > 0 ? 'neg' : (us10y.chgBp < 0 ? 'pos' : '')) : '',
+            note: us10y.note || '',
+            wide: false,
+            isFomc: false
+          }
+        : { name: '미국 10년 국채수익률', value: '—', chg: '—', tone: '', note: '시장 데이터 연동 대기', wide: false, isFomc: false },
+      us2y
+        ? {
+            name: '미국 2년 국채수익률',
+            value: us2y.value || '—',
+            chg: typeof us2y.chgBp === 'number' ? `${us2y.chgBp < 0 ? '▵' : ''}${Math.abs(us2y.chgBp).toFixed(0)}bp` : '—',
+            tone: typeof us2y.chgBp === 'number' ? (us2y.chgBp > 0 ? 'neg' : (us2y.chgBp < 0 ? 'pos' : '')) : '',
+            note: us2y.note || '',
+            wide: false,
+            isFomc: false
+          }
+        : { name: '미국 2년 국채수익률', value: '—', chg: '—', tone: '', note: '시장 데이터 연동 대기', wide: false, isFomc: false },
+      fomc
+        ? {
+            name: '다음 FOMC 예상',
+            value: `${fomc.label || '—'} ${typeof fomc.prob === 'number' ? fomc.prob.toFixed(1) + '%' : ''}`.trim(),
+            chg: fomc.diffLabel || '',
+            tone: 'warn',
+            note: fomc.date ? `${fomc.date} 기준` : '',
+            wide: true,
+            isFomc: true,
+            fomc
+          }
+        : { name: '다음 FOMC 예상', value: '—', chg: '', tone: '', note: 'CME FedWatch 데이터 연동 대기', wide: true, isFomc: false }
+    ];
+    $('#homeMarketGrid').innerHTML = (S.market || []).map(m => `
+      <div class="mkt-item${m.chg === null ? ' macro-wide' : ''}">
+        <span class="mkt-name">${escapeHtml(m.name)}</span>
+        <div class="mkt-row">
+          <span class="mkt-val">${escapeHtml(m.value)}</span>
+          ${m.chg === null
+            ? (fxChg !== null
+                ? `<span class="mkt-chg ${toneClass(fxChg)}">${fxChg < 0 ? '▵' : ''}${Math.abs(fxChg).toFixed(1)}원</span>`
+                : `<span class="mkt-chg">—</span>`)
+            : `<span class="mkt-chg ${toneClass(m.chg)}">${m.chg < 0 ? '▵' : ''}${Math.abs(m.chg).toFixed(2)}${m.unit}</span>`}
+        </div>
+        ${m.chg === null ? `<div class="mkt-subnote">${fxChg !== null ? `전일 대비 ${fxChg < 0 ? '▵' : ''}${Math.abs(fxChg).toFixed(1)}원 · ` : ''}${fxNote}</div>` : ''}
+      </div>
+    `).join('') + macroExtras.map(x => x.isFomc ? `
+      <div class="mkt-item macro-wide">
+        <span class="mkt-name">${escapeHtml(x.name)}</span>
+        <div class="mkt-row">
+          <span class="mkt-val">${escapeHtml(x.value)}</span>
+          <span class="mkt-chg ${x.tone}">${escapeHtml(x.chg)}</span>
+        </div>
+        <div class="fomc-probs">
+          <span>동결 <b>${typeof x.fomc.hold === 'number' ? x.fomc.hold.toFixed(1) + '%' : '—'}</b></span>
+          <span>·</span>
+          <span>인하 <b>${typeof x.fomc.cut === 'number' ? x.fomc.cut.toFixed(1) + '%' : '—'}</b></span>
+          <span>·</span>
+          <span style="color:var(--ink-3);">${escapeHtml(x.note)}</span>
+        </div>
+      </div>
+    ` : `
+      <div class="mkt-item ${x.wide ? 'macro-wide' : ''}">
+        <span class="mkt-name">${escapeHtml(x.name)}</span>
+        <div class="mkt-row">
+          <span class="mkt-val">${escapeHtml(x.value)}</span>
+          <span class="mkt-chg ${x.tone}">${escapeHtml(x.chg)}</span>
+        </div>
+        <div class="mkt-subnote">${escapeHtml(x.note)}</div>
+      </div>
+    `).join('');
+
+    $('#homeCheckpoints').innerHTML = `
+      <div class="insight-card">
+        <div class="icon-chip pos" aria-hidden="true">${chipIcon('pos')}</div>
+        <div class="insight-body">
+          <div class="insight-title">일간 수익 1위: ${escapeHtml(topGain.ticker)} (${fmtUsdSigned(topGain.dayPnlUsd)})</div>
+          <div class="insight-desc">${escapeHtml(topGain.company)}이(가) ${fmtPct(topGain.dayPct)} 상승하며 오늘 전체 수익의 중심 역할을 했습니다.</div>
+        </div>
+      </div>
+      <div class="insight-card">
+        <div class="icon-chip neg" aria-hidden="true">${chipIcon('neg')}</div>
+        <div class="insight-body">
+          <div class="insight-title">일간 하락 1위: ${escapeHtml(topLoss.ticker)} (${fmtUsdSigned(topLoss.dayPnlUsd)})</div>
+          <div class="insight-desc">누적 손실률 최대 종목은 ${escapeHtml(worstTotal.ticker)}(${fmtPct(worstTotal.retPct)}, 평가액 ${fmtUsd(worstTotal.valUsd)})입니다.</div>
+        </div>
+      </div>
+      <div class="insight-card">
+        <div class="icon-chip info" aria-hidden="true">${chipIcon('info')}</div>
+        <div class="insight-body">
+          <div class="insight-title">ETF·기술주 중심 집중 구조</div>
+          <div class="insight-desc">산업별 기준 ETF ${etfS1.weight.toFixed(2)}% + Technology ${techS1.weight.toFixed(2)}%가 전체의 ${(etfS1.weight + techS1.weight).toFixed(2)}%를 차지합니다.</div>
+        </div>
+      </div>
+      <div class="insight-card">
+        <div class="icon-chip warn" aria-hidden="true">${chipIcon('warn')}</div>
+        <div class="insight-body">
+          <div class="insight-title">VIX ${S.market[0].value} · 현금 비중 ${cashPct.toFixed(2)}%</div>
+          <div class="insight-desc">원/달러 환율 ${S.fx.toLocaleString('ko-KR')}원 기준 현금 여력은 ${fmtKrw(S.cashKrw)}(${fmtUsd(S.cashUsd)})입니다.</div>
+        </div>
+      </div>
+    `;
+
+    renderContribBars($('#homeContribList'), $('#homeContribScroll'), $('#homeContribSub'), $('#btnHomeContribExpand'), state.contribMode, state.homeContribExpanded);
+
+    if (!HOLDINGS.length || !TREND.length) { $('#heroHeadline').textContent = 'API 연결이 필요합니다.'; $('#heroSummary').textContent = '좌측 하단 또는 상단 설정에서 API 엔드포인트와 토큰을 입력하면 실시간 포트폴리오 데이터가 표시됩니다.'; $('#heroDateNote').textContent = '미연결'; $('#heroKpis').innerHTML = ''; $('#homeMarketGrid').innerHTML = ''; $('#homeCheckpoints').innerHTML = ''; $('#homeAccordion').innerHTML = ''; $('#homeChartMeta').textContent = ''; return; }
+    const curMonth = MONTHLY[0] || { m: '-', val: 0, inv: 0, mom: 0, div: 0 };
+    const prevMonth = MONTHLY[1] || { m: '-', val: 0, retPct: 0, div: 0, mom: 0 };
+    const lastPt = TREND[TREND.length - 1];
+    const acc = [
+      {
+        title: `누적 수익률 vs S&P 500 (${S.historyStart.slice(0, 7)}~)`,
+        body: `총수익률 ${fmtPct(S.totalReturnPct)} (원화 평가손익 ${fmtKrwSigned(lastPt.p)}) vs 동기간 S&P 500 누적 수익률 ${fmtPct(S.spReturnPct)}. 기준일 ${S.dateLabel} · 총 ${S.historyTotalDays.toLocaleString('ko-KR')}일 기록.`
+      },
+      {
+        title: `이번 달 현황 (${curMonth.m})`,
+        body: `평가금액 ${fmtKrw(curMonth.val)} · 누적 투자금액 ${fmtKrw(curMonth.inv)} · 전월 대비 ${fmtKrwSigned(curMonth.mom)} · 월배당금 ${fmtKrw(curMonth.div)} (월평균 수익금 ${fmtKrw(S.monthlyAvgPnl)}).`
+      },
+      {
+        title: `직전 월 마감 (${prevMonth.m})`,
+        body: `평가금액 ${fmtKrw(prevMonth.val)} · 누적 수익률 ${fmtPct(prevMonth.retPct)} · 월배당금 ${fmtKrw(prevMonth.div)} · 전월 대비 ${fmtKrwSigned(prevMonth.mom)}.`
+      }
+    ];
+    if (acc.length) {
+      $('#latestEdMeta').textContent = '';
+      $('#homeAccordion').innerHTML = acc.map((c, idx) => `
+        <div class="acc-item ${idx === 0 ? 'open' : ''}">
+          <button type="button" class="acc-trigger" aria-expanded="${idx === 0}">
+            <span>${escapeHtml(c.title)}</span>
+            <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="acc-content"><div class="acc-inner"><div class="acc-body"><p>${escapeHtml(c.body)}</p></div></div></div>
+        </div>
+      `).join('');
+    }
+
+    const series = filterTrendByRange(state.range);
+    if (!series.length) { $('#trendStats').innerHTML = ''; $('#trendTableBody').innerHTML = ''; $('#trendMobileLog').innerHTML = ''; return; }
+    const first = series[0], last = series[series.length - 1];
+    const diffPct = ((last.v / first.v - 1) * 100);
+    const diffKrw = last.v - first.v;
+    const diffTone = toneClass(diffKrw);
+    $('#homeChartMeta').innerHTML = `${state.range} 손익 <span class="${diffTone}" style="font-weight:700;">${fmtPct(diffPct)} (${fmtKrwSigned(diffKrw)})</span>`;
+    drawTrendChart({ svgId: 'homeChartSvg', stageId: 'homeChartStage', tipId: 'homeChartTip', series, metric: 'v' });
+  }
+
+  function renderTrendView() {
+    const series = filterTrendByRange(state.range);
+    if (!series.length) { $('#trendStats').innerHTML = ''; $('#trendTableBody').innerHTML = ''; $('#trendMobileLog').innerHTML = ''; return; }
+    const first = series[0], last = series[series.length - 1];
+    const key = state.trendMetric === 'p' ? 'p' : 'v';
+    const diffVal = last[key] - first[key];
+    const retPct = ((last.v / first.v - 1) * 100);
+    const maxPt = series.reduce((a, b) => (b[key] > a[key] ? b : a), series[0]);
+    const minPt = series.reduce((a, b) => (b[key] < a[key] ? b : a), series[0]);
+    let peak = series[0].v, mdd = 0;
+    for (const pt of series) {
+      if (pt.v > peak) peak = pt.v;
+      const dd = ((pt.v / peak - 1) * 100);
+      if (dd < mdd) mdd = dd;
+    }
+
+    $('#trendStats').innerHTML = `
+      <div class="kpi-cell">
+        <div class="kpi-label">${state.range} 기간 변동</div>
+        <div class="kpi-val ${toneClass(diffVal)}">${fmtKrwShort(diffVal)}</div>
+        <div class="kpi-delta">총액 기준 ${fmtPct(retPct)}</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-label">구간 최고</div>
+        <div class="kpi-val">${fmtKrwShort(maxPt[key])}</div>
+        <div class="kpi-delta">${maxPt.d.slice(2)}</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-label">구간 최저</div>
+        <div class="kpi-val">${fmtKrwShort(minPt[key])}</div>
+        <div class="kpi-delta">${minPt.d.slice(2)}</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-label">구간 최대낙폭 (MDD)</div>
+        <div class="kpi-val neg">${mdd.toFixed(2)}%</div>
+        <div class="kpi-delta">총자산 고점 대비</div>
+      </div>
+    `;
+
+    $('#trendLegendLabel').textContent = state.trendMetric === 'p' ? '평가손익 (p, KRW)' : '평가총액 (v, KRW)';
+    $('#trendRangeSpan').textContent = '';
+    drawTrendChart({ svgId: 'trendChartSvg', stageId: 'trendChartStage', tipId: 'trendChartTip', series, metric: state.trendMetric });
+
+    renderContribBars($('#homeContribList'), $('#homeContribScroll'), $('#homeContribSub'), $('#btnHomeContribExpand'), state.contribMode, state.homeContribExpanded);
+    renderWatchlist();
+
+    const recent = TREND.slice(-16).reverse();
+    $('#trendTableBody').innerHTML = recent.map((row, idx) => {
+      const prev = TREND[TREND.length - 1 - idx - 1];
+      const dKrw = prev ? row.v - prev.v : 0;
+      const dPct = (prev && prev.v) ? ((row.v / prev.v - 1) * 100) : 0;
+      const c = toneClass(dKrw);
+      return `
+        <tr>
+          <td>${row.d.slice(5).replace('-', '/')}${idx === 0 ? ' <span class="mini-tag">최신</span>' : ''}</td>
+          <td class="num" style="color:var(--ink);font-weight:600;">${fmtKrw(row.v)}</td>
+          <td class="num ${toneClass(row.p)}" style="font-weight:600;">${fmtKrwSigned(row.p)}</td>
+          <td class="num ${c}" style="font-weight:700;">${fmtKrwSigned(dKrw)} (${fmtPct(dPct)})</td>
+        </tr>
+      `;
+    }).join('');
+
+    $('#trendMobileLog').innerHTML = recent.map(row => {
+      const idxInAll = TREND.indexOf(row);
+      const prev = idxInAll > 0 ? TREND[idxInAll - 1] : null;
+      const dKrw = prev ? row.v - prev.v : 0;
+      const dPct = (prev && prev.v) ? ((row.v / prev.v - 1) * 100) : 0;
+      const c = toneClass(dKrw);
+      return `
+        <div class="log-row-main">
+          <span class="log-date">${row.d.slice(5).replace('-', '/')}</span>
+          <span class="log-delta ${c}">${fmtKrwSigned(dKrw)} (${fmtPct(dPct)})</span>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function renderDonutBlock(items, selIdx, groupKey, svgId, labelId, valId, subId, listId, defaultLabel) {
+    const totalVal = items.reduce((s, x) => s + x.valUsd, 0);
+    const r = 78, circ = 2 * Math.PI * r;
+    let offset = 0;
+
+    document.getElementById(svgId).innerHTML = `
+      <circle cx="110" cy="110" r="${r}" fill="none" stroke="var(--seg-bg)" stroke-width="24"/>
+      ${items.map((item, idx) => {
+        const len = (item.valUsd / totalVal) * circ;
+        const gap = Math.min(2.2, len * 0.08);
+        const isSel = selIdx === idx;
+        const dimmed = selIdx !== -1 && !isSel;
+        const color = MIX_COLORS[idx % MIX_COLORS.length];
+        const m = `<circle data-mix-group="${groupKey}" data-mix-idx="${idx}" cx="110" cy="110" r="${r}" fill="none" stroke="${color}"
+          stroke-width="${isSel ? 29 : 24}" stroke-dasharray="${Math.max(0.5, len - gap).toFixed(2)} ${circ.toFixed(2)}"
+          stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 110 110)"
+          style="cursor:pointer;opacity:${dimmed ? 0.36 : 1};transition:opacity 180ms var(--ease-out),stroke-width 200ms var(--ease-out);"/>`;
+        offset += len;
+        return m;
+      }).join('')}
+    `;
+
+    if (selIdx >= 0 && items[selIdx]) {
+      const sel = items[selIdx];
+      document.getElementById(labelId).textContent = sel.name;
+      document.getElementById(valId).textContent = `${sel.weight.toFixed(1)}%`;
+      document.getElementById(subId).textContent = `${fmtUsd(sel.valUsd)} (${fmtPct(sel.retPct)})`;
+    } else {
+      document.getElementById(labelId).textContent = defaultLabel;
+      document.getElementById(valId).textContent = fmtUsd(totalVal).replace(/\.\d+/, '');
+      document.getElementById(subId).textContent = `${S.date} 기준`;
+    }
+
+    document.getElementById(listId).innerHTML = items.map((item, idx) => `
+      <button type="button" class="mix-row ${selIdx === idx ? 'selected' : ''}" data-mix-group="${groupKey}" data-mix-idx="${idx}">
+        <span class="mix-dot" style="background:${MIX_COLORS[idx % MIX_COLORS.length]}"></span>
+        <span class="mix-name">${escapeHtml(item.name)}</span>
+        <span class="mix-ret ${toneClass(item.retPct)}">${fmtPct(item.retPct, 1)}</span>
+        <span class="mix-weight">${item.weight.toFixed(1)}%</span>
+      </button>
+    `).join('');
+  }
+
+  function renderMixView() {
+    renderDonutBlock(
+      DATA.sector2 || [], state.selectedThemeIdx, 'sector2',
+      'mixDonutThemeSvg', 'donutThemeLabel', 'donutThemeVal', 'donutThemeSub', 'mixThemeList',
+      '테마별 합계'
+    );
+    renderDonutBlock(
+      DATA.sector1 || [], state.selectedSectorIdx, 'sector1',
+      'mixDonutSectorSvg', 'donutSectorLabel', 'donutSectorVal', 'donutSectorSub', 'mixSectorList',
+      '산업별 합계'
+    );
+    $('#mixPanelTheme').classList.toggle('mobile-hidden', state.mixGroup !== 'sector2');
+    $('#mixPanelSector').classList.toggle('mobile-hidden', state.mixGroup !== 'sector1');
+
+        renderWatchlist();
+  }
+
+  function renderArchiveView() {
+    $('#archiveList').innerHTML = MONTHLY.slice(0, 24).map((m, idx) => `
+      <div class="archive-card">
+        <div class="archive-top">
+          <span class="archive-date">${escapeHtml(m.m)}</span>
+          <span class="archive-ret ${toneClass(m.retPct)}">${fmtPct(m.retPct)}</span>
+        </div>
+        <div class="archive-headline">평가금액 ${fmtKrw(m.val)}</div>
+        <div class="archive-sub">누적 투자 ${fmtKrw(m.inv)} · 누적 손익 <span class="${toneClass(m.pnl)}" style="font-weight:700;">${fmtKrwSigned(m.pnl)}</span></div>
+        <div class="archive-sub">전월 대비 <span class="${toneClass(m.mom)}" style="font-weight:700;">${fmtKrwSigned(m.mom)}</span> · 월배당 <span class="pos" style="font-weight:600;">${fmtKrw(m.div)}</span></div>
+        <div class="archive-top" style="margin-top:4px;">
+          <span class="mini-tag ${toneClass(m.netPct)}">순수익 <span class="${toneClass(m.netPct)}">${fmtPct(m.netPct)}</span></span>
+          <button type="button" class="toggle-chip" data-open-compare="${idx}">비교 선택</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function renderCompareModal() {
+    if (!MONTHLY.length) { $('#compareContent').innerHTML = '<div class="empty-state">불러온 월별 데이터가 없습니다.</div>'; return; }
+    const idxA = +$('#compareA').value;
+    const idxB = +$('#compareB').value;
+    const A = MONTHLY[idxA], B = MONTHLY[idxB];
+    const rows = [
+      { label: '평가금액', a: fmtKrw(A.val), b: fmtKrw(B.val), d: fmtKrwSigned(A.val - B.val), ac: '', bc: '', dc: toneClass(A.val - B.val) },
+      { label: '누적 투자금액', a: fmtKrw(A.inv), b: fmtKrw(B.inv), d: fmtKrwSigned(A.inv - B.inv), ac: '', bc: '', dc: '' },
+      { label: '누적 수익금', a: fmtKrwSigned(A.pnl), b: fmtKrwSigned(B.pnl), d: fmtKrwSigned(A.pnl - B.pnl), ac: toneClass(A.pnl), bc: toneClass(B.pnl), dc: toneClass(A.pnl - B.pnl) },
+      { label: '누적 수익률', a: fmtPct(A.retPct), b: fmtPct(B.retPct), d: `${(A.retPct - B.retPct) < 0 ? '▵' : ''}${Math.abs(A.retPct - B.retPct).toFixed(2)}%p`, ac: toneClass(A.retPct), bc: toneClass(B.retPct), dc: toneClass(A.retPct - B.retPct) },
+      { label: '전월 대비 증감', a: fmtKrwSigned(A.mom), b: fmtKrwSigned(B.mom), d: fmtKrwSigned(A.mom - B.mom), ac: toneClass(A.mom), bc: toneClass(B.mom), dc: toneClass(A.mom - B.mom) },
+      { label: '월배당금', a: fmtKrw(A.div), b: fmtKrw(B.div), d: fmtKrwSigned(A.div - B.div), ac: 'pos', bc: 'pos', dc: toneClass(A.div - B.div) }
+    ];
+    $('#compareContent').innerHTML = `
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>항목</th><th class="num">기준 (${escapeHtml(A.m)})</th><th class="num">비교 (${escapeHtml(B.m)})</th><th class="num">차이 (A−B)</th></tr></thead>
+          <tbody>
+            ${rows.map(r => `<tr><td style="color:var(--ink);font-weight:600;">${r.label}</td><td class="num ${r.ac}">${r.a}</td><td class="num ${r.bc}">${r.b}</td><td class="num ${r.dc}" style="font-weight:700;">${r.d}</td></tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  function openCompare(defaultIdxA = 0) {
+    const opts = MONTHLY.map((m, i) => `<option value="${i}">${escapeHtml(m.m)} (${fmtKrwShort(m.val)})</option>`).join('');
+    $('#compareA').innerHTML = opts;
+    $('#compareB').innerHTML = opts;
+    $('#compareA').value = String(defaultIdxA);
+    $('#compareB').value = String(defaultIdxA + 1 < MONTHLY.length ? defaultIdxA + 1 : 0);
+    renderCompareModal();
+    const m = $('#compareModal');
+    m.classList.add('open'); m.setAttribute('aria-hidden', 'false'); document.body.classList.add('modal-open');
+  }
+  function closeModal(id) {
+    const m = document.getElementById(id);
+    if (!m) return;
+    m.classList.remove('open'); m.setAttribute('aria-hidden', 'true');
+    if (!$('.modal-backdrop.open')) document.body.classList.remove('modal-open');
+  }
+
+  function renderActiveView() {
+    $$('.view-panel').forEach(s => s.classList.toggle('active', s.id === `view-${state.view}`));
+    $$('.sidebar-btn').forEach(b => b.setAttribute('aria-selected', String(b.dataset.viewTrigger === state.view)));
+    $$('.capsule-btn').forEach(b => b.setAttribute('aria-selected', String(b.dataset.view === state.view)));
+    if (state.view === 'home') renderHome();
+    else if (state.view === 'trend') renderTrendView();
+    else if (state.view === 'mix') renderMixView();
+    else if (state.view === 'archive') renderArchiveView();
+  }
+
+  function switchView(next) {
+    if (!VIEW_ORDER.includes(next)) return;
+    state.view = next;
+    capsuleController.setTargetIndex(VIEW_ORDER.indexOf(next), true);
+    renderActiveView();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function toggleTheme() {
+    state.theme = state.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', state.theme);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', state.theme === 'dark' ? '#080c14' : '#eef4fc');
+    $('#themeIcon').innerHTML = state.theme === 'light'
+      ? '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>'
+      : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>';
+    try { localStorage.setItem('brief_real_theme', state.theme); } catch (_) {}
+    renderActiveView();
+  }
+
+  const capsuleController = (() => {
+    const nav = $('#capsuleNav'), indicator = $('#capsuleIndicator'), btns = $$('.capsule-btn', nav);
+    const count = btns.length;
+    let slotW = 0, activeIdx = 0, posX = 0, targetX = 0, lensAmount = 0, targetLens = 0, rafId = null;
+    let dragging = false, pointerId = null, startIdx = 0;
+
+    function measure() { slotW = (nav.clientWidth - 8) / count; applyFrame(); }
+    function applyFrame() {
+      if (slotW <= 0) return;
+      const w = slotW * (1 + 0.14 * lensAmount);
+      const h = 48 + (62 - 48) * lensAmount;
+      const top = 4 - (h - 48) / 2;
+      const tx = 4 + (posX + 0.5) * slotW - w / 2;
+      indicator.style.width = `${w.toFixed(2)}px`;
+      indicator.style.height = `${h.toFixed(2)}px`;
+      indicator.style.top = `${top.toFixed(2)}px`;
+      indicator.style.transform = `translate3d(${(tx - 4).toFixed(2)}px, 0, 0)`;
+      indicator.classList.toggle('lens', lensAmount > 0.15);
+      btns.forEach((btn, i) => {
+        const proximity = Math.max(0, 1 - Math.abs(posX - i));
+        const svg = btn.querySelector('svg');
+        if (svg) svg.style.transform = `scale(${(1 + 0.30 * proximity * lensAmount).toFixed(3)})`;
+      });
+    }
+    function tick() {
+      posX += (targetX - posX) * (dragging ? 0.36 : 0.24);
+      lensAmount += (targetLens - lensAmount) * (dragging ? 0.30 : 0.22);
+      if (Math.abs(targetX - posX) < 0.002) posX = targetX;
+      if (Math.abs(targetLens - lensAmount) < 0.003) lensAmount = targetLens;
+      applyFrame();
+      if (posX !== targetX || lensAmount !== targetLens || dragging) rafId = requestAnimationFrame(tick);
+      else rafId = null;
+    }
+    function startLoop() { if (rafId == null) rafId = requestAnimationFrame(tick); }
+    function xToSlot(cx) { const r = nav.getBoundingClientRect(); return Math.max(0, Math.min(count - 1, (cx - r.left - 4) / slotW - 0.5)); }
+
+    nav.addEventListener('pointerdown', e => {
+      if ((e.button !== 0 && e.pointerType === 'mouse') || dragging) return;
+      dragging = true; pointerId = e.pointerId; startIdx = activeIdx;
+      nav.setPointerCapture(pointerId); measure(); targetX = xToSlot(e.clientX); targetLens = 1; startLoop();
+    });
+    nav.addEventListener('pointermove', e => { if (!dragging || e.pointerId !== pointerId) return; targetX = xToSlot(e.clientX); startLoop(); });
+    function end(e, cancelled) {
+      if (!dragging || e.pointerId !== pointerId) return;
+      dragging = false; try { nav.releasePointerCapture(pointerId); } catch (_) {}
+      pointerId = null; targetLens = 0;
+      if (cancelled) { targetX = startIdx; startLoop(); return; }
+      const chosen = Math.max(0, Math.min(count - 1, Math.round(xToSlot(e.clientX))));
+      activeIdx = chosen; targetX = chosen; startLoop();
+      if (VIEW_ORDER[chosen] !== state.view) switchView(VIEW_ORDER[chosen]);
+    }
+    nav.addEventListener('pointerup', e => end(e, false));
+    nav.addEventListener('pointercancel', e => end(e, true));
+
+    let lastY = window.scrollY, stopT = null;
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY, d = y - lastY;
+      if (y > 90 && d > 8 && !dragging) nav.classList.add('nav-hidden');
+      else if (d < -6 || y <= 60) nav.classList.remove('nav-hidden');
+      lastY = y; clearTimeout(stopT); stopT = setTimeout(() => nav.classList.remove('nav-hidden'), 280);
+    }, { passive: true });
+    window.addEventListener('resize', measure, { passive: true });
+    measure();
+
+    return { setTargetIndex(idx, instant = false) { activeIdx = idx; targetX = idx; if (instant && !dragging) { posX = idx; measure(); } startLoop(); } };
+  })();
+
+  function bindEvents() {
+    document.addEventListener('click', e => {
+      const vt = e.target.closest('[data-view-trigger]');
+      if (vt) { switchView(vt.dataset.viewTrigger); return; }
+      const rb = e.target.closest('[data-range]');
+      if (rb) { state.range = rb.dataset.range; renderRangeSegs(); state.view === 'trend' ? renderTrendView() : renderHome(); return; }
+      const acc = e.target.closest('.acc-trigger');
+      if (acc) { const it = acc.closest('.acc-item'); acc.setAttribute('aria-expanded', String(it.classList.toggle('open'))); return; }
+      const mb = e.target.closest('[data-mix-idx]');
+      if (mb) {
+        const idx = +mb.dataset.mixIdx;
+        if (mb.dataset.mixGroup === 'sector2') state.selectedThemeIdx = state.selectedThemeIdx === idx ? -1 : idx;
+        else state.selectedSectorIdx = state.selectedSectorIdx === idx ? -1 : idx;
+        renderMixView();
+        return;
+      }
+      const oc = e.target.closest('[data-open-compare]');
+      if (oc) { openCompare(+oc.dataset.openCompare); return; }
+      const cb = e.target.closest('[data-close-modal]');
+      if (cb) { closeModal(cb.dataset.closeModal); return; }
+      if (e.target.classList.contains('modal-backdrop')) closeModal(e.target.id);
+      const cm = e.target.closest('[data-cmode]');
+      if (cm) {
+        state.contribMode = cm.dataset.cmode;
+        $$('#homeContribModeSeg button').forEach(x => x.classList.toggle('active', x.dataset.cmode === state.contribMode));
+        renderContribBars($('#homeContribList'), $('#homeContribScroll'), $('#homeContribSub'), $('#btnHomeContribExpand'), state.contribMode, state.homeContribExpanded);
+                return;
+      }
+    });
+
+    $('#trendMetricSeg').addEventListener('click', e => {
+      const b = e.target.closest('[data-metric]'); if (!b) return;
+      state.trendMetric = b.dataset.metric;
+      $$('#trendMetricSeg button').forEach(x => x.classList.toggle('active', x === b));
+      renderTrendView();
+    });
+    $('#mixGroupSeg').addEventListener('click', e => {
+      const b = e.target.closest('[data-group]'); if (!b) return;
+      state.mixGroup = b.dataset.group;
+      $$('#mixGroupSeg button').forEach(x => x.classList.toggle('active', x === b));
+      renderMixView();
+    });
+    $('#btnHomeContribExpand').addEventListener('click', () => {
+      state.homeContribExpanded = !state.homeContribExpanded;
+      renderContribBars($('#homeContribList'), $('#homeContribScroll'), $('#homeContribSub'), $('#btnHomeContribExpand'), state.contribMode, state.homeContribExpanded);
+    });
+    $('#btnWatchlistExpand').addEventListener('click', () => {
+      state.watchlistExpanded = !state.watchlistExpanded;
+      renderWatchlist();
+    });
+    $('#btnCompare').addEventListener('click', () => openCompare(0));
+    $('#btnCompareSide').addEventListener('click', () => openCompare(0));
+    $('#btnThemeSide').addEventListener('click', toggleTheme);
+    $('#btnConfigSide')?.addEventListener('click', openConfigModal);
+    $('#btnSaveConfig')?.addEventListener('click', () => {
+      try {
+        localStorage.setItem(CFG_KEY_URL, $('#apiUrlInput').value.trim());
+        localStorage.setItem(CFG_KEY_TOK, $('#apiTokenInput').value.trim());
+      } catch (_) {}
+      closeModal('configModal');
+      loadDashboardData();
+    });
+    $('#btnClearConfig')?.addEventListener('click', () => {
+      try {
+        localStorage.removeItem(CFG_KEY_URL);
+        localStorage.removeItem(CFG_KEY_TOK);
+      } catch (_) {}
+      $('#apiUrlInput').value = '';
+      $('#apiTokenInput').value = '';
+      setConnStatus('연결 대기', false);
+      showToast('API 설정을 초기화했습니다.');
+    });
+    $('#btnCompareArchive').addEventListener('click', () => openCompare(0));
+    $('#btnTheme').addEventListener('click', toggleTheme);
+    $('#compareA').addEventListener('change', renderCompareModal);
+    $('#compareB').addEventListener('change', renderCompareModal);
+
+    window.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { closeModal('compareModal'); closeModal('configModal'); return; }
+      const tag = (e.target.tagName || '').toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || tag === 'select' || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key >= '1' && e.key <= '4') switchView(VIEW_ORDER[+e.key - 1]);
+      else if (e.key.toLowerCase() === 'c') openCompare(0);
+      else if (e.key.toLowerCase() === 't') toggleTheme();
+    });
+
+    let rt = null;
+    window.addEventListener('resize', () => {
+      clearTimeout(rt);
+      rt = setTimeout(() => { if (state.view === 'home') renderHome(); else if (state.view === 'trend') renderTrendView(); }, 90);
+    }, { passive: true });
+  }
+
+
+  const CFG_KEY_URL = 'pf_brief_api_url';
+  const CFG_KEY_TOK = 'pf_brief_api_token';
+  const CFG_KEY_SID = 'pf_brief_sso_sid';
+  // 기본 엔드포인트: dashhome-auth SSO 또는 배포된 hub 웹앱 URL (빈 값이면 API 설정 모달 사용)
+  const DEFAULT_SSO_API_URL = 'https://script.google.com/macros/s/AKfycbw7OTbBvHU9L3IBkpi0cTEciXVs1Q-VlOb9ljcvk4zDRbKfLZ0UephN_ctGNQ1ZQkgY/exec';
+
+  function getApiConfig() {
+    try {
+      return {
+        url: (window.BRIEF_API_URL || localStorage.getItem(CFG_KEY_URL) || DEFAULT_SSO_API_URL).trim(),
+        token: (localStorage.getItem(CFG_KEY_TOK) || '').trim(),
+        sid: (sessionStorage.getItem(CFG_KEY_SID) || '').trim()
+      };
+    } catch (_) { return { url: '', token: '', sid: '' }; }
+  }
+
+  function setSsoSid(sid) {
+    try {
+      if (sid) sessionStorage.setItem(CFG_KEY_SID, sid);
+      else sessionStorage.removeItem(CFG_KEY_SID);
+    } catch (_) {}
+  }
+
+  async function exchangeSsoHash() {
+    const rawHash = (location.hash || '').replace(/^#/, '');
+    if (!rawHash) return;
+    const cfg = getApiConfig();
+    if (!cfg.url) return;
+    const params = new URLSearchParams(rawHash);
+    const ssoTok = params.get('token') || (!rawHash.includes('=') ? rawHash : '');
+    if (!ssoTok) return;
+    try {
+      const res = await fetch(cfg.url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain' },
+        body: JSON.stringify({ fn: 'ssoStart', args: [ssoTok] }),
+        redirect: 'follow'
+      });
+      if (res.ok) {
+        const payload = await res.json();
+        if (payload && payload.ok && payload.sid) {
+          setSsoSid(payload.sid);
+          history.replaceState(null, '', location.pathname + location.search);
+        }
+      }
+    } catch (_) {}
+  }
+
+  function setConnStatus(label, ok) {
+    const tag = $('#connTag');
+    if (tag) {
+      tag.setAttribute('aria-label', label);
+      tag.setAttribute('title', label);
+      tag.innerHTML = `<i style="background:${ok ? 'var(--pos)' : 'var(--warn)'}"></i>${escapeHtml(label)}`;
+    }
+    const st = $('#apiStatusText');
+    if (st) st.textContent = label;
+  }
+
+  async function apiCall(action, args = []) {
+    const cfg = getApiConfig();
+    if (!cfg.url) throw new Error('API 엔드포인트가 설정되지 않았습니다.');
+    const body = { action, args };
+    if (cfg.sid) body.sid = cfg.sid;
+    if (cfg.token) body.token = cfg.token;
+    const res = await fetch(cfg.url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify(body),
+      redirect: 'follow'
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const payload = await res.json();
+    if (!payload.ok) {
+      if (payload.error === 'AUTH_REQUIRED') setSsoSid('');
+      throw new Error(payload.error || 'API 오류');
+    }
+    return payload.data;
+  }
+
+  async function loadDashboardData() {
+    const cfg = getApiConfig();
+    if (!cfg.url) {
+      setConnStatus('연결 대기', false);
+      renderActiveView();
+      return;
+    }
+    setConnStatus('불러오는 중', false);
+    try {
+      const snap = await apiCall('getDashboard', []);
+      if (snap && snap.summary && Array.isArray(snap.holdings)) {
+        DATA = snap;
+        S = DATA.summary;
+        HOLDINGS = DATA.holdings;
+        TREND = Array.isArray(DATA.trend) ? DATA.trend : [];
+        MONTHLY = Array.isArray(DATA.monthly) ? DATA.monthly.slice().reverse() : [];
+        if (S.dateLabel) {
+          $('#topbarSub').textContent = `${S.dateLabel} 기준`;
+          const ss = $('#sidebarSub');
+          if (ss) ss.textContent = `${S.dateLabel} 기준`;
+        }
+        setConnStatus('실데이터 연결됨', true);
+        renderActiveView();
+      } else {
+        throw new Error('응답 스키마가 올바르지 않습니다.');
+      }
+    } catch (err) {
+      setConnStatus('연결 실패', false);
+      showToast('데이터를 불러오지 못했습니다: ' + err.message);
+    }
+  }
+
+  function openConfigModal() {
+    const cfg = getApiConfig();
+    $('#apiUrlInput').value = cfg.url;
+    $('#apiTokenInput').value = cfg.token;
+    const m = $('#configModal');
+    m.classList.add('open'); m.setAttribute('aria-hidden', 'false'); document.body.classList.add('modal-open');
+  }
+
+  async function init() {
+    try {
+      const saved = localStorage.getItem('brief_real_theme');
+      if (saved === 'light' || saved === 'dark') { state.theme = saved; document.documentElement.setAttribute('data-theme', saved); }
+    } catch (_) {}
+    renderRangeSegs();
+    bindEvents();
+    renderActiveView();
+    await exchangeSsoHash();
+    if (getApiConfig().url) await loadDashboardData();
+  }
+  init();
+})();
+</script>
+</body>
+</html>
