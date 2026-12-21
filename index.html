@@ -381,6 +381,8 @@ svg { display: block; max-width: 100%; }
 .data-table th.sortable { cursor: pointer; user-select: none; }
 .data-table th.sortable:hover { color: var(--ink); }
 .data-table td { padding: 10px 9px; border-bottom: 1px solid var(--hairline); color: var(--ink-2); white-space: nowrap; }
+.data-table td.pos, .pos { color: var(--pos); }
+.data-table td.neg, .neg { color: var(--neg); }
 .data-table th.num, .data-table td.num { text-align: right; }
 .data-table tr:last-child td { border-bottom: 0; }
 .ticker-main { color: var(--ink); font-weight: 700; font-size: 13px; }
@@ -1439,7 +1441,7 @@ html[data-theme="light"] .select-field option { background: #ffffff; color: #0f1
     }
     const dayCls = toneClass(S.dailyPnlKrw);
     const nqChg = (DATA.summary.market && DATA.summary.market[2] && DATA.summary.market[2].chg) || 0;
-    $('#heroHeadline').innerHTML = `일수익 <span class="${dayCls}">${fmtKrwSigned(S.dailyPnlKrw)} (${fmtPct(S.dailyPct)})</span>,<br>총자산 ${(S.totalKrw / 1e8).toFixed(2)}억을 기록했습니다.`;
+    $('#heroHeadline').innerHTML = `일수익 <span class="${dayCls}">${fmtKrwSigned(S.dailyPnlKrw)} (${fmtPct(S.dailyPct)})</span>,<br>총자산 ${(S.totalKrw / 1e8).toFixed(2)}억을 ${marketOpen ? '기록 중입니다.' : '기록했습니다.'}`;
     $('#heroSummary').innerHTML = `보유 ${HOLDINGS.length}개 종목 중 <span class="pos" style="font-weight:600;">${upCount}개 상승</span> / <span class="neg" style="font-weight:600;">${downCount}개 하락</span> · ${escapeHtml(topGain.ticker)}(${pnlSpan(topGain.dayPnlUsd, fmtUsdSigned(topGain.dayPnlUsd))})·나스닥(${pnlSpan(nqChg, fmtPct(nqChg))}). 원화 기준 누적 평가손익은 ${pnlSpan(S.totalPnlKrw, fmtKrwSigned(S.totalPnlKrw))}(${pnlSpan(S.totalRetKrwPct, fmtPct(S.totalRetKrwPct))})이며, 현금 비중은 ${cashPct.toFixed(2)}%입니다.`;
 
     $('#heroKpis').innerHTML = `
@@ -1551,7 +1553,7 @@ html[data-theme="light"] .select-field option { background: #ffffff; color: #0f1
         <div class="icon-chip pos" aria-hidden="true">${chipIcon('pos')}</div>
         <div class="insight-body">
           <div class="insight-title">일간 수익 1위: ${escapeHtml(topGain.ticker)} (${fmtUsdSigned(topGain.dayPnlUsd)})</div>
-          <div class="insight-desc">${escapeHtml(topGain.company)}이(가) ${pnlSpan(topGain.dayPct, fmtPct(topGain.dayPct))} 상승하며 오늘 전체 수익의 중심 역할을 했습니다.</div>
+          <div class="insight-desc">${escapeHtml(topGain.company)}이(가) ${pnlSpan(topGain.dayPct, fmtPct(topGain.dayPct))} 상승하며 ${marketOpen ? '현재 전체 수익의 중심 역할을 하고 있습니다.' : '오늘 전체 수익의 중심 역할을 했습니다.'}</div>
         </div>
       </div>
       <div class="insight-card">
@@ -1605,7 +1607,7 @@ html[data-theme="light"] .select-field option { background: #ffffff; color: #0f1
             <span>${escapeHtml(c.title)}</span>
             <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
           </button>
-          <div class="acc-content"><div class="acc-inner"><div class="acc-body"><p>${escapeHtml(c.body)}</p></div></div></div>
+          <div class="acc-content"><div class="acc-inner"><div class="acc-body"><p>${c.body}</p></div></div></div>
         </div>
       `).join('');
     }
@@ -1845,17 +1847,21 @@ html[data-theme="light"] .select-field option { background: #ffffff; color: #0f1
       const firstM = filtered[0], lastM = filtered[filtered.length - 1];
       const getW = (m, nm) => { const f = m.rows.find(r => r.name === nm); return f ? f.weight : 0; };
       const getV = (m, nm) => { const f = m.rows.find(r => r.name === nm); return f ? f.valUsd : 0; };
-      const maxW = Math.max(10, ...filtered.flatMap(m => m.rows.map(r => r.weight)));
-      const W = Math.max(320, chartBox.clientWidth || 640), H = 210, padL = 40, padR = 16, padT = 14, padB = 26;
+      const allVals = filtered.flatMap(m => m.rows.map(r => r.weight));
+      const minW = Math.min(0, ...allVals);
+      const maxW = Math.max(10, ...allVals);
+      const spanW = Math.max(1, maxW - minW);
+      const W = Math.max(320, chartBox.clientWidth || 640), H = 220, padL = 42, padR = 16, padT = 14, padB = 26;
       const plotW = W - padL - padR, plotH = H - padT - padB;
       const xAt = i => padL + (filtered.length > 1 ? (i / (filtered.length - 1)) * plotW : plotW / 2);
-      const yAt = v => padT + plotH - (v / maxW) * plotH;
+      const yAt = v => padT + plotH - ((v - minW) / spanW) * plotH;
 
       const gridY = [0, 0.25, 0.5, 0.75, 1].map(t => {
-        const y = padT + plotH * (1 - t), val = maxW * t;
+        const val = minW + spanW * t;
+        const y = yAt(val);
         return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="var(--grid-line, rgba(255,255,255,0.08))" stroke-width="1"/>
           <text x="${padL - 6}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="10.5" fill="var(--ink-3)">${val.toFixed(0)}%</text>`;
-      }).join('');
+      }).join('') + (minW < 0 ? `<line x1="${padL}" y1="${yAt(0).toFixed(1)}" x2="${W - padR}" y2="${yAt(0).toFixed(1)}" stroke="var(--ink-3)" stroke-width="1" stroke-dasharray="3 3" opacity="0.55"/>` : '');
       const step = Math.max(1, Math.ceil(filtered.length / 6));
       const labelsX = filtered.map((m, i) => (i % step === 0 || i === filtered.length - 1)
         ? `<text x="${xAt(i).toFixed(1)}" y="${H - 6}" text-anchor="middle" font-size="10.5" fill="var(--ink-3)">${m.ym.slice(2)}</text>` : '').join('');
