@@ -844,6 +844,38 @@ html[data-theme="light"] .select-field option { background: #ffffff; color: #0f1
           <section class="card">
             <div class="card-head">
               <div>
+                <h2 class="card-title">오늘의 일수익</h2>
+                <p class="card-sub" id="homeContribSub">상위 3 · 하위 3 (금액 기준)</p>
+              </div>
+              <div class="contrib-controls">
+                <div class="seg" role="tablist" aria-label="기준 전환" id="homeContribModeSeg">
+                  <button type="button" data-cmode="amt" class="active">금액</button>
+                  <button type="button" data-cmode="pct">수익률</button>
+                </div>
+                <button type="button" class="toggle-chip" id="btnHomeContribExpand">전체 보기</button>
+              </div>
+            </div>
+            <div class="contrib-scroll" id="homeContribScroll">
+              <div class="contrib-list" id="homeContribList"></div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Watchlist</h2>
+                <p class="card-sub" id="watchlistSub">고변동·주요 변동 종목 (대표 6개)</p>
+              </div>
+              <button type="button" class="toggle-chip" id="btnWatchlistExpand">전체 보기</button>
+            </div>
+            <div class="contrib-scroll" id="watchlistScroll">
+              <div class="contrib-list" id="watchlistList"></div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-head">
+              <div>
                 <h2 class="card-title">핵심 요약 노트</h2>
                 <p class="card-sub" id="latestEdMeta" style="display:none;"></p>
               </div>
@@ -880,38 +912,6 @@ html[data-theme="light"] .select-field option { background: #ffffff; color: #0f1
               <span class="legend-item"><span class="legend-line"></span><span id="trendLegendLabel">평가총액 (KRW)</span></span>
             </div>
             <span id="trendRangeSpan" style="display:none;"></span>
-          </div>
-        </section>
-
-        <section class="card">
-            <div class="card-head">
-              <div>
-                <h2 class="card-title">오늘의 일수익</h2>
-                <p class="card-sub" id="homeContribSub">상위 3 · 하위 3 (금액 기준)</p>
-              </div>
-              <div class="contrib-controls">
-                <div class="seg" role="tablist" aria-label="기준 전환" id="homeContribModeSeg">
-                  <button type="button" data-cmode="amt" class="active">금액</button>
-                  <button type="button" data-cmode="pct">수익률</button>
-                </div>
-                <button type="button" class="toggle-chip" id="btnHomeContribExpand">전체 보기</button>
-              </div>
-            </div>
-            <div class="contrib-scroll" id="homeContribScroll">
-              <div class="contrib-list" id="homeContribList"></div>
-            </div>
-          </section>
-
-        <section class="card">
-          <div class="card-head">
-            <div>
-              <h2 class="card-title">Watchlist</h2>
-              <p class="card-sub" id="watchlistSub">고변동·주요 변동 종목 (대표 6개)</p>
-            </div>
-            <button type="button" class="toggle-chip" id="btnWatchlistExpand">전체 보기</button>
-          </div>
-          <div class="contrib-scroll" id="watchlistScroll">
-            <div class="contrib-list" id="watchlistList"></div>
           </div>
         </section>
 
@@ -1580,6 +1580,7 @@ html[data-theme="light"] .select-field option { background: #ffffff; color: #0f1
     `;
 
     renderContribBars($('#homeContribList'), $('#homeContribScroll'), $('#homeContribSub'), $('#btnHomeContribExpand'), state.contribMode, state.homeContribExpanded);
+    renderWatchlist();
 
     if (!HOLDINGS.length || !TREND.length) { $('#heroHeadline').textContent = 'API 연결이 필요합니다.'; $('#heroSummary').textContent = '좌측 하단 또는 상단 설정에서 API 엔드포인트와 토큰을 입력하면 실시간 포트폴리오 데이터가 표시됩니다.'; $('#heroDateNote').textContent = '미연결'; $('#heroKpis').innerHTML = ''; $('#homeMarketGrid').innerHTML = ''; $('#homeCheckpoints').innerHTML = ''; $('#homeAccordion').innerHTML = ''; $('#homeChartMeta').textContent = ''; return; }
     const curMonth = MONTHLY[0] || { m: '-', val: 0, inv: 0, mom: 0, div: 0 };
@@ -1666,6 +1667,7 @@ html[data-theme="light"] .select-field option { background: #ffffff; color: #0f1
     drawTrendChart({ svgId: 'trendChartSvg', stageId: 'trendChartStage', tipId: 'trendChartTip', series, metric: state.trendMetric });
 
     renderContribBars($('#homeContribList'), $('#homeContribScroll'), $('#homeContribSub'), $('#btnHomeContribExpand'), state.contribMode, state.homeContribExpanded);
+    renderWatchlist();
     renderWatchlist();
 
     const recent = TREND.slice(-16).reverse();
@@ -2109,6 +2111,7 @@ html[data-theme="light"] .select-field option { background: #ffffff; color: #0f1
         state.contribMode = cm.dataset.cmode;
         $$('#homeContribModeSeg button').forEach(x => x.classList.toggle('active', x.dataset.cmode === state.contribMode));
         renderContribBars($('#homeContribList'), $('#homeContribScroll'), $('#homeContribSub'), $('#btnHomeContribExpand'), state.contribMode, state.homeContribExpanded);
+    renderWatchlist();
                 return;
       }
     });
@@ -2146,6 +2149,7 @@ html[data-theme="light"] .select-field option { background: #ffffff; color: #0f1
     $('#btnHomeContribExpand').addEventListener('click', () => {
       state.homeContribExpanded = !state.homeContribExpanded;
       renderContribBars($('#homeContribList'), $('#homeContribScroll'), $('#homeContribSub'), $('#btnHomeContribExpand'), state.contribMode, state.homeContribExpanded);
+    renderWatchlist();
     });
     $('#btnWatchlistExpand').addEventListener('click', () => {
       state.watchlistExpanded = !state.watchlistExpanded;
