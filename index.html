@@ -1367,9 +1367,13 @@ html[data-theme="light"] .select-field option { background: #ffffff; color: #0f1
     const topGain = HOLDINGS.slice().sort((a, b) => b.dayPnlUsd - a.dayPnlUsd)[0];
     const topLoss = HOLDINGS.slice().sort((a, b) => a.dayPnlUsd - b.dayPnlUsd)[0];
     const worstTotal = HOLDINGS.slice().sort((a, b) => a.retPct - b.retPct)[0];
-    const cashPct = (S.cashKrw / S.totalKrw * 100);
-    const etfS1 = DATA.sector1.find(x => x.name === 'ETF');
-    const techS1 = DATA.sector1.find(x => x.name === 'Technology');
+    const cashPct = S.totalKrw > 0 ? (S.cashKrw / S.totalKrw * 100) : 0;
+    const etfS1 = (DATA.sector1 || []).find(x => x.name === 'ETF') || { weight: 0 };
+    const techS1 = (DATA.sector1 || []).find(x => x.name === 'Technology') || { weight: 0 };
+    if (!HOLDINGS.length) {
+      $('#homeCheckpoints').innerHTML = `<div class="insight-card"><div class="icon-chip info" aria-hidden="true">${chipIcon('info')}</div><div class="insight-body"><div class="insight-title">실데이터 연결 대기 중</div><div class="insight-desc">대시보드 홈에서 Passkey 로그인으로 진입하거나 좌측 하단 API 설정에서 연결해 주세요.</div></div></div>`;
+      return;
+    }
 
     $('#heroDateNote').textContent = `보유 ${HOLDINGS.length}종목 (${upCount} 상승 / ${downCount} 하락)`;
     $('#heroRegime').textContent = S.dailyPct >= 0 ? '일간 상승 마감' : '일간 하락 마감';
@@ -1505,7 +1509,7 @@ html[data-theme="light"] .select-field option { background: #ffffff; color: #0f1
       <div class="insight-card">
         <div class="icon-chip warn" aria-hidden="true">${chipIcon('warn')}</div>
         <div class="insight-body">
-          <div class="insight-title">VIX ${S.market[0].value} · 현금 비중 ${cashPct.toFixed(2)}%</div>
+          <div class="insight-title">VIX ${S.market && S.market[0] ? S.market[0].value : '—'} · 현금 비중 ${cashPct.toFixed(2)}%</div>
           <div class="insight-desc">원/달러 환율 ${S.fx.toLocaleString('ko-KR')}원 기준 현금 여력은 ${fmtKrw(S.cashKrw)}(${fmtUsd(S.cashUsd)})입니다.</div>
         </div>
       </div>
@@ -1985,9 +1989,13 @@ html[data-theme="light"] .select-field option { background: #ffffff; color: #0f1
         if (payload && payload.ok && payload.sid) {
           setSsoSid(payload.sid);
           history.replaceState(null, '', location.pathname + location.search);
+        } else if (payload && payload.reason) {
+          showToast('SSO 인증 실패: ' + payload.reason);
         }
       }
-    } catch (_) {}
+    } catch (err) {
+      showToast('SSO 인증 연결 실패: ' + (err && err.message ? err.message : err));
+    }
   }
 
   function setConnStatus(label, ok) {
@@ -2069,7 +2077,7 @@ html[data-theme="light"] .select-field option { background: #ffffff; color: #0f1
     } catch (_) {}
     renderRangeSegs();
     bindEvents();
-    renderActiveView();
+    try { renderActiveView(); } catch (_) {}
     await exchangeSsoHash();
     if (getApiConfig().url) await loadDashboardData();
   }
