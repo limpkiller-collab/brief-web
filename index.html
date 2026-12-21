@@ -740,7 +740,7 @@ html[data-theme="light"] .select-field option { background: #ffffff; color: #0f1
         <svg viewBox="0 0 24 24"><path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg>
         <span>월별 비교</span>
       </button>
-      <button type="button" class="sidebar-util" id="btnConfigSide" aria-label="API 연결 설정"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.41 1.09H21a2 2 0 1 1 0 4h-.09c-.64.07-1.15.49-1.51 1.09z"/></svg><span>API 설정</span></button>
+      <button type="button" class="sidebar-util" id="btnConfigSide" aria-label="API 연결 설정" style="display:none;"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.41 1.09H21a2 2 0 1 1 0 4h-.09c-.64.07-1.15.49-1.51 1.09z"/></svg><span>API 설정</span></button>
       <button type="button" class="sidebar-util" id="btnThemeSide" aria-label="라이트/다크 테마 전환">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
         <span>테마 전환</span>
@@ -985,6 +985,41 @@ html[data-theme="light"] .select-field option { background: #ffffff; color: #0f1
           </div>
         </div>
       </section>
+
+      <section class="card" style="margin-top:16px;" id="mixTrendCard">
+        <div class="card-head" style="flex-wrap:wrap;gap:10px;">
+          <div>
+            <h2 class="card-title" style="font-size:16px;">테마·산업별 추이</h2>
+            <p class="card-sub" id="mixTrendSub">기간별 비중·수익률 변화</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+            <div class="seg" role="tablist" aria-label="추이 분류" id="mixTrendGroupSeg">
+              <button type="button" data-mt-group="sector2" class="active">테마별</button>
+              <button type="button" data-mt-group="sector1">산업별</button>
+            </div>
+            <div class="seg" role="tablist" aria-label="추이 지표" id="mixTrendMetricSeg">
+              <button type="button" data-mt-metric="weight" class="active">비중 변화</button>
+              <button type="button" data-mt-metric="ret">수익률 변화</button>
+            </div>
+            <div class="seg" role="tablist" aria-label="추이 기간" id="mixTrendRangeSeg">
+              <button type="button" data-mt-range="1D">1D</button>
+              <button type="button" data-mt-range="1M">1M</button>
+              <button type="button" data-mt-range="3M">3M</button>
+              <button type="button" data-mt-range="6M" class="active">6M</button>
+              <button type="button" data-mt-range="YTD">YTD</button>
+              <button type="button" data-mt-range="ALL">ALL</button>
+            </div>
+          </div>
+        </div>
+        <div id="mixTrendChartBox" style="width:100%;min-height:200px;margin-top:8px;"></div>
+        <div id="mixTrendLegend" style="display:flex;flex-wrap:wrap;gap:8px 14px;font-size:11.5px;color:var(--ink-2);margin:8px 0 12px;"></div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead id="mixTrendThead"></thead>
+            <tbody id="mixTrendTbody"></tbody>
+          </table>
+        </div>
+      </section>
     </section>
 
     <!-- VIEW 4: 회차 -->
@@ -1146,6 +1181,19 @@ html[data-theme="light"] .select-field option { background: #ffffff; color: #0f1
 
   const fmtKrw = n => `${Math.round(n).toLocaleString('ko-KR')}원`;
   const fmtKrwSigned = n => `${n < 0 ? '▵' : ''}${Math.abs(Math.round(n)).toLocaleString('ko-KR')}원`;
+  const pnlSpan = (n, text) => `<span class="${toneClass(n)}" style="font-weight:600;">${text}</span>`;
+  function isUsMarketOpen() {
+    try {
+      const parts = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'America/New_York', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false
+      }).formatToParts(new Date());
+      const get = t => (parts.find(p => p.type === t) || {}).value || '';
+      const wd = get('weekday');
+      if (wd === 'Sat' || wd === 'Sun') return false;
+      const mins = Number(get('hour')) * 60 + Number(get('minute'));
+      return mins >= 570 && mins < 960; // 09:30 ~ 16:00 ET
+    } catch (_) { return false; }
+  }
   const fmtKrwShort = n => {
     const abs = Math.abs(n);
     const sign = n < 0 ? '▵' : '';
@@ -1270,8 +1318,8 @@ html[data-theme="light"] .select-field option { background: #ffffff; color: #0f1
       scrubDot.setAttribute('cy', yOf(pt[key]).toFixed(1));
       tip.innerHTML = `
         <div class="tt-date">${pt.d}${pt.live ? ' (시트 최신)' : ''}</div>
-        <div class="tt-main">${metric === 'p' ? fmtKrwSigned(pt.p) : fmtKrw(pt.v)}</div>
-        <div class="tt-sub">${metric === 'p' ? `총액 ${fmtKrw(pt.v)}` : `평가손익 ${fmtKrwSigned(pt.p)}`}</div>
+        <div class="tt-main ${metric === 'p' ? toneClass(pt.p) : ''}">${metric === 'p' ? fmtKrwSigned(pt.p) : fmtKrw(pt.v)}</div>
+        <div class="tt-sub">${metric === 'p' ? `총액 ${fmtKrw(pt.v)}` : `평가손익 ${pnlSpan(pt.p, fmtKrwSigned(pt.p))}`}</div>
       `;
       const tipW = 180;
       let leftPos = cx - tipW / 2;
@@ -1376,9 +1424,23 @@ html[data-theme="light"] .select-field option { background: #ffffff; color: #0f1
     }
 
     $('#heroDateNote').textContent = `보유 ${HOLDINGS.length}종목 (${upCount} 상승 / ${downCount} 하락)`;
-    $('#heroRegime').textContent = S.dailyPct >= 0 ? '일간 상승 마감' : '일간 하락 마감';
-    $('#heroHeadline').innerHTML = `일수익 ${fmtKrwSigned(S.dailyPnlKrw)} (${fmtPct(S.dailyPct)}),<br>총자산 ${(S.totalKrw / 1e8).toFixed(2)}억을 기록했습니다.`;
-    $('#heroSummary').textContent = `보유 28개 종목 중 ${upCount}개가 상승하며 ${topGain.ticker}(${fmtUsdSigned(topGain.dayPnlUsd)})·나스닥(${fmtPct(DATA.summary.market[2].chg)}) 강세가 전체 수익을 견인했습니다. 원화 기준 누적 평가손익은 ${fmtKrwSigned(S.totalPnlKrw)}(${fmtPct(S.totalRetKrwPct)})이며, 현금 비중은 ${cashPct.toFixed(2)}%입니다.`;
+    const marketOpen = isUsMarketOpen();
+    const regimeEl = $('#heroRegime');
+    if (marketOpen) {
+      regimeEl.textContent = '장 진행중';
+      regimeEl.classList.remove('pos', 'neg');
+      if (S.dailyPct > 0) regimeEl.classList.add('pos');
+      else if (S.dailyPct < 0) regimeEl.classList.add('neg');
+    } else {
+      regimeEl.textContent = S.dailyPct > 0 ? '일간 상승 마감' : S.dailyPct < 0 ? '일간 하락 마감' : '보합 마감';
+      regimeEl.classList.remove('pos', 'neg');
+      if (S.dailyPct > 0) regimeEl.classList.add('pos');
+      else if (S.dailyPct < 0) regimeEl.classList.add('neg');
+    }
+    const dayCls = toneClass(S.dailyPnlKrw);
+    const nqChg = (DATA.summary.market && DATA.summary.market[2] && DATA.summary.market[2].chg) || 0;
+    $('#heroHeadline').innerHTML = `일수익 <span class="${dayCls}">${fmtKrwSigned(S.dailyPnlKrw)} (${fmtPct(S.dailyPct)})</span>,<br>총자산 ${(S.totalKrw / 1e8).toFixed(2)}억을 기록했습니다.`;
+    $('#heroSummary').innerHTML = `보유 ${HOLDINGS.length}개 종목 중 <span class="pos" style="font-weight:600;">${upCount}개 상승</span> / <span class="neg" style="font-weight:600;">${downCount}개 하락</span> · ${escapeHtml(topGain.ticker)}(${pnlSpan(topGain.dayPnlUsd, fmtUsdSigned(topGain.dayPnlUsd))})·나스닥(${pnlSpan(nqChg, fmtPct(nqChg))}). 원화 기준 누적 평가손익은 ${pnlSpan(S.totalPnlKrw, fmtKrwSigned(S.totalPnlKrw))}(${pnlSpan(S.totalRetKrwPct, fmtPct(S.totalRetKrwPct))})이며, 현금 비중은 ${cashPct.toFixed(2)}%입니다.`;
 
     $('#heroKpis').innerHTML = `
       <div class="kpi-cell">
@@ -1394,7 +1456,7 @@ html[data-theme="light"] .select-field option { background: #ffffff; color: #0f1
       <div class="kpi-cell">
         <div class="kpi-label">누적 평가손익 (KRW)</div>
         <div class="kpi-val ${toneClass(S.totalPnlKrw)}">${fmtKrwSigned(S.totalPnlKrw)}</div>
-        <div class="kpi-delta">수익률 ${fmtPct(S.totalRetKrwPct)} (USD ${fmtPct(S.totalRetUsdPct)})</div>
+        <div class="kpi-delta">수익률 ${pnlSpan(S.totalRetKrwPct, fmtPct(S.totalRetKrwPct))} (USD ${pnlSpan(S.totalRetUsdPct, fmtPct(S.totalRetUsdPct))})</div>
       </div>
       <div class="kpi-cell">
         <div class="kpi-label">현금 (CASH)</div>
@@ -1489,14 +1551,14 @@ html[data-theme="light"] .select-field option { background: #ffffff; color: #0f1
         <div class="icon-chip pos" aria-hidden="true">${chipIcon('pos')}</div>
         <div class="insight-body">
           <div class="insight-title">일간 수익 1위: ${escapeHtml(topGain.ticker)} (${fmtUsdSigned(topGain.dayPnlUsd)})</div>
-          <div class="insight-desc">${escapeHtml(topGain.company)}이(가) ${fmtPct(topGain.dayPct)} 상승하며 오늘 전체 수익의 중심 역할을 했습니다.</div>
+          <div class="insight-desc">${escapeHtml(topGain.company)}이(가) ${pnlSpan(topGain.dayPct, fmtPct(topGain.dayPct))} 상승하며 오늘 전체 수익의 중심 역할을 했습니다.</div>
         </div>
       </div>
       <div class="insight-card">
         <div class="icon-chip neg" aria-hidden="true">${chipIcon('neg')}</div>
         <div class="insight-body">
           <div class="insight-title">일간 하락 1위: ${escapeHtml(topLoss.ticker)} (${fmtUsdSigned(topLoss.dayPnlUsd)})</div>
-          <div class="insight-desc">누적 손실률 최대 종목은 ${escapeHtml(worstTotal.ticker)}(${fmtPct(worstTotal.retPct)}, 평가액 ${fmtUsd(worstTotal.valUsd)})입니다.</div>
+          <div class="insight-desc">누적 손실률 최대 종목은 ${escapeHtml(worstTotal.ticker)}(${pnlSpan(worstTotal.retPct, fmtPct(worstTotal.retPct))}, 평가액 ${fmtUsd(worstTotal.valUsd)})입니다.</div>
         </div>
       </div>
       <div class="insight-card">
@@ -1524,15 +1586,15 @@ html[data-theme="light"] .select-field option { background: #ffffff; color: #0f1
     const acc = [
       {
         title: `누적 수익률 vs S&P 500 (${S.historyStart.slice(0, 7)}~)`,
-        body: `총수익률 ${fmtPct(S.totalReturnPct)} (원화 평가손익 ${fmtKrwSigned(lastPt.p)}) vs 동기간 S&P 500 누적 수익률 ${fmtPct(S.spReturnPct)}. 기준일 ${S.dateLabel} · 총 ${S.historyTotalDays.toLocaleString('ko-KR')}일 기록.`
+        body: `총수익률 ${pnlSpan(S.totalReturnPct, fmtPct(S.totalReturnPct))} (원화 평가손익 ${pnlSpan(lastPt.p, fmtKrwSigned(lastPt.p))}) vs 동기간 S&P 500 누적 수익률 ${pnlSpan(S.spReturnPct, fmtPct(S.spReturnPct))}. 기준일 ${S.dateLabel} · 총 ${S.historyTotalDays.toLocaleString('ko-KR')}일 기록.`
       },
       {
         title: `이번 달 현황 (${curMonth.m})`,
-        body: `평가금액 ${fmtKrw(curMonth.val)} · 누적 투자금액 ${fmtKrw(curMonth.inv)} · 전월 대비 ${fmtKrwSigned(curMonth.mom)} · 월배당금 ${fmtKrw(curMonth.div)} (월평균 수익금 ${fmtKrw(S.monthlyAvgPnl)}).`
+        body: `평가금액 ${fmtKrw(curMonth.val)} · 누적 투자금액 ${fmtKrw(curMonth.inv)} · 전월 대비 ${pnlSpan(curMonth.mom, fmtKrwSigned(curMonth.mom))} · 월배당금 ${pnlSpan(curMonth.div, fmtKrw(curMonth.div))} (월평균 수익금 ${pnlSpan(S.monthlyAvgPnl, fmtKrwSigned(S.monthlyAvgPnl))}).`
       },
       {
         title: `직전 월 마감 (${prevMonth.m})`,
-        body: `평가금액 ${fmtKrw(prevMonth.val)} · 누적 수익률 ${fmtPct(prevMonth.retPct)} · 월배당금 ${fmtKrw(prevMonth.div)} · 전월 대비 ${fmtKrwSigned(prevMonth.mom)}.`
+        body: `평가금액 ${fmtKrw(prevMonth.val)} · 누적 수익률 ${pnlSpan(prevMonth.retPct, fmtPct(prevMonth.retPct))} · 월배당금 ${pnlSpan(prevMonth.div, fmtKrw(prevMonth.div))} · 전월 대비 ${pnlSpan(prevMonth.mom, fmtKrwSigned(prevMonth.mom))}.`
       }
     ];
     if (acc.length) {
@@ -1578,7 +1640,7 @@ html[data-theme="light"] .select-field option { background: #ffffff; color: #0f1
       <div class="kpi-cell">
         <div class="kpi-label">${state.range} 기간 변동</div>
         <div class="kpi-val ${toneClass(diffVal)}">${fmtKrwShort(diffVal)}</div>
-        <div class="kpi-delta">총액 기준 ${fmtPct(retPct)}</div>
+        <div class="kpi-delta">총액 기준 ${pnlSpan(retPct, fmtPct(retPct))}</div>
       </div>
       <div class="kpi-cell">
         <div class="kpi-label">구간 최고</div>
@@ -1661,7 +1723,7 @@ html[data-theme="light"] .select-field option { background: #ffffff; color: #0f1
       const sel = items[selIdx];
       document.getElementById(labelId).textContent = sel.name;
       document.getElementById(valId).textContent = `${sel.weight.toFixed(1)}%`;
-      document.getElementById(subId).textContent = `${fmtUsd(sel.valUsd)} (${fmtPct(sel.retPct)})`;
+      document.getElementById(subId).innerHTML = `${fmtUsd(sel.valUsd)} (${pnlSpan(sel.retPct, fmtPct(sel.retPct))})`;
     } else {
       document.getElementById(labelId).textContent = defaultLabel;
       document.getElementById(valId).textContent = fmtUsd(totalVal).replace(/\.\d+/, '');
@@ -1691,8 +1753,171 @@ html[data-theme="light"] .select-field option { background: #ffffff; color: #0f1
     );
     $('#mixPanelTheme').classList.toggle('mobile-hidden', state.mixGroup !== 'sector2');
     $('#mixPanelSector').classList.toggle('mobile-hidden', state.mixGroup !== 'sector1');
+    renderMixTrend();
 
         renderWatchlist();
+  }
+
+  // ── 배분 탭: 테마·산업별 추이 카드 (1D / 1M / 3M / 6M / YTD / ALL) ──────────
+  function renderMixTrend() {
+    const grp = state.mixTrendGroup || 'sector2';
+    const metric = state.mixTrendMetric || 'weight';
+    const range = state.mixTrendRange || '6M';
+    const chartBox = $('#mixTrendChartBox');
+    const legendEl = $('#mixTrendLegend');
+    const thead = $('#mixTrendThead');
+    const tbody = $('#mixTrendTbody');
+    const sub = $('#mixTrendSub');
+    if (!chartBox || !thead || !tbody) return;
+
+    const grpLabel = grp === 'sector2' ? '테마' : '산업';
+    const field = grp;
+
+    // 1D: 현재 보유종목의 dayPnlUsd / valUsd 기반 100% 실데이터
+    if (range === '1D') {
+      sub.textContent = `${grpLabel}별 당일(1D) 수익률·비중 변화 (보유종목 기준)`;
+      const map = {};
+      let totNow = 0, totPrev = 0;
+      HOLDINGS.forEach(h => {
+        const name = (h[field] || '미분류').trim();
+        const val = Number(h.valUsd) || 0;
+        const dp = Number(h.dayPnlUsd) || 0;
+        const prev = val - dp;
+        if (!map[name]) map[name] = { name, val: 0, dp: 0, prev: 0 };
+        map[name].val += val;
+        map[name].dp += dp;
+        map[name].prev += prev;
+        totNow += val;
+        totPrev += prev;
+      });
+      const rows = Object.values(map).map(g => {
+        const wNow = totNow > 0 ? (g.val / totNow) * 100 : 0;
+        const wPrev = totPrev > 0 ? (g.prev / totPrev) * 100 : 0;
+        const dW = wNow - wPrev;
+        const dRet = g.prev > 0 ? (g.dp / g.prev) * 100 : 0;
+        return { name: g.name, wPrev, wNow, dW, dp: g.dp, dRet, val: g.val };
+      }).sort((a, b) => metric === 'weight' ? Math.abs(b.dW) - Math.abs(a.dW) : b.dRet - a.dRet);
+
+      const maxAbs = Math.max(0.01, ...rows.map(r => Math.abs(metric === 'weight' ? r.dW : r.dRet)));
+      chartBox.innerHTML = rows.map(r => {
+        const v = metric === 'weight' ? r.dW : r.dRet;
+        const wPct = Math.min(100, (Math.abs(v) / maxAbs) * 100);
+        const cls = toneClass(v);
+        const label = metric === 'weight' ? `${v < 0 ? '▵' : ''}${Math.abs(v).toFixed(2)}%p` : fmtPct(v);
+        return `<div style="display:grid;grid-template-columns:110px 1fr 84px;align-items:center;gap:10px;padding:6px 0;">
+          <span style="font-size:12px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(r.name)}</span>
+          <div style="height:10px;border-radius:999px;background:var(--seg-bg);overflow:hidden;">
+            <div style="height:100%;width:${wPct.toFixed(1)}%;border-radius:999px;background:${v >= 0 ? 'var(--pos)' : 'var(--neg)'};opacity:0.85;"></div>
+          </div>
+          <span class="${cls}" style="font-size:12px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums;">${label}</span>
+        </div>`;
+      }).join('');
+      legendEl.innerHTML = `<span>기준: 전일 종가 대비 당일(${escapeHtml(S.date || '현재')}) 변동</span>`;
+      thead.innerHTML = `<tr><th>${grpLabel}</th><th class="num">전일 비중</th><th class="num">현재 비중</th><th class="num">비중 변화</th><th class="num">당일 손익($)</th><th class="num">당일 수익률</th></tr>`;
+      tbody.innerHTML = rows.map(r => `<tr>
+        <td>${escapeHtml(r.name)}</td>
+        <td class="num">${r.wPrev.toFixed(2)}%</td>
+        <td class="num">${r.wNow.toFixed(2)}%</td>
+        <td class="num ${toneClass(r.dW)}" style="font-weight:600;">${r.dW < 0 ? '▵' : ''}${Math.abs(r.dW).toFixed(2)}%p</td>
+        <td class="num ${toneClass(r.dp)}" style="font-weight:600;">${fmtUsdSigned(r.dp)}</td>
+        <td class="num ${toneClass(r.dRet)}" style="font-weight:700;">${fmtPct(r.dRet)}</td>
+      </tr>`).join('');
+      return;
+    }
+
+    // 1M~ALL + 테마별 + 비중 변화: 시트 ThemeHistory 월별 실데이터 다중 라인 차트
+    const thAll = Array.isArray(DATA.themeHistory) ? DATA.themeHistory : [];
+    if (grp === 'sector2' && metric === 'weight' && thAll.length >= 2) {
+      let filtered = thAll.slice();
+      const latestYm = filtered[filtered.length - 1].ym;
+      const [ly, lm] = latestYm.split('-').map(Number);
+      const cutYm = (() => {
+        if (range === '1M') { const d = new Date(ly, lm - 2, 1); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`; }
+        if (range === '3M') { const d = new Date(ly, lm - 4, 1); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`; }
+        if (range === '6M') { const d = new Date(ly, lm - 7, 1); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`; }
+        if (range === 'YTD') return `${ly}-01`;
+        return '0000-00';
+      })();
+      filtered = filtered.filter(x => x.ym >= cutYm);
+      if (filtered.length < 2) filtered = thAll.slice(-Math.min(2, thAll.length));
+
+      const names = Array.from(new Set(filtered.flatMap(m => m.rows.map(r => r.name))));
+      const firstM = filtered[0], lastM = filtered[filtered.length - 1];
+      const getW = (m, nm) => { const f = m.rows.find(r => r.name === nm); return f ? f.weight : 0; };
+      const getV = (m, nm) => { const f = m.rows.find(r => r.name === nm); return f ? f.valUsd : 0; };
+      const maxW = Math.max(10, ...filtered.flatMap(m => m.rows.map(r => r.weight)));
+      const W = Math.max(320, chartBox.clientWidth || 640), H = 210, padL = 40, padR = 16, padT = 14, padB = 26;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const xAt = i => padL + (filtered.length > 1 ? (i / (filtered.length - 1)) * plotW : plotW / 2);
+      const yAt = v => padT + plotH - (v / maxW) * plotH;
+
+      const gridY = [0, 0.25, 0.5, 0.75, 1].map(t => {
+        const y = padT + plotH * (1 - t), val = maxW * t;
+        return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="var(--grid-line, rgba(255,255,255,0.08))" stroke-width="1"/>
+          <text x="${padL - 6}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="10.5" fill="var(--ink-3)">${val.toFixed(0)}%</text>`;
+      }).join('');
+      const step = Math.max(1, Math.ceil(filtered.length / 6));
+      const labelsX = filtered.map((m, i) => (i % step === 0 || i === filtered.length - 1)
+        ? `<text x="${xAt(i).toFixed(1)}" y="${H - 6}" text-anchor="middle" font-size="10.5" fill="var(--ink-3)">${m.ym.slice(2)}</text>` : '').join('');
+      const paths = names.map((nm, idx) => {
+        const color = MIX_COLORS[idx % MIX_COLORS.length];
+        const d = filtered.map((m, i) => `${i === 0 ? 'M' : 'L'}${xAt(i).toFixed(1)},${yAt(getW(m, nm)).toFixed(1)}`).join(' ');
+        return `<path d="${d}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+      }).join('');
+
+      sub.textContent = `ThemeHistory 월별 실데이터 (${firstM.ym} → ${lastM.ym}, ${filtered.length}개월)`;
+      chartBox.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="테마별 비중 추이">${gridY}${paths}${labelsX}</svg>`;
+      legendEl.innerHTML = names.map((nm, idx) => `<span style="display:inline-flex;align-items:center;gap:5px;"><i style="width:9px;height:9px;border-radius:50%;background:${MIX_COLORS[idx % MIX_COLORS.length]};display:inline-block;"></i>${escapeHtml(nm)}</span>`).join('');
+
+      const rows = names.map((nm, idx) => {
+        const w0 = getW(firstM, nm), w1 = getW(lastM, nm), dW = w1 - w0;
+        const v1 = getV(lastM, nm);
+        const target = (lastM.rows.find(r => r.name === nm) || {}).targetPct;
+        return { name: nm, color: MIX_COLORS[idx % MIX_COLORS.length], w0, w1, dW, v1, target };
+      }).sort((a, b) => b.w1 - a.w1);
+
+      thead.innerHTML = `<tr><th>테마</th><th class="num">${firstM.ym}</th><th class="num">${lastM.ym}</th><th class="num">비중 변화</th><th class="num">현재 평가($)</th><th class="num">목표 비중</th></tr>`;
+      tbody.innerHTML = rows.map(r => `<tr>
+        <td><span style="display:inline-flex;align-items:center;gap:6px;"><i style="width:8px;height:8px;border-radius:50%;background:${r.color};display:inline-block;"></i>${escapeHtml(r.name)}</span></td>
+        <td class="num">${r.w0.toFixed(2)}%</td>
+        <td class="num">${r.w1.toFixed(2)}%</td>
+        <td class="num ${toneClass(r.dW)}" style="font-weight:700;">${r.dW < 0 ? '▵' : ''}${Math.abs(r.dW).toFixed(2)}%p</td>
+        <td class="num">${fmtUsd(r.v1)}</td>
+        <td class="num">${r.target !== null && r.target !== undefined ? r.target.toFixed(1) + '%' : '—'}</td>
+      </tr>`).join('');
+      return;
+    }
+
+    // 그 외 조합(산업별 과거 월별 이력, 수익률 기간 이력): 추정 없이 현재 보유종목 기준 비교 + 안내
+    const list = (DATA[grp] || []).slice().sort((a, b) => metric === 'weight' ? b.weight - a.weight : b.retPct - a.retPct);
+    sub.textContent = `${grpLabel}별 현재 스냅샷 (${range} 과거 시계열은 시트 미저장 — 현재 누적 기준 표시)`;
+    const maxAbs = Math.max(0.01, ...list.map(r => Math.abs(metric === 'weight' ? r.weight : r.retPct)));
+    chartBox.innerHTML = list.map((r, idx) => {
+      const v = metric === 'weight' ? r.weight : r.retPct;
+      const wPct = Math.min(100, (Math.abs(v) / maxAbs) * 100);
+      const cls = metric === 'weight' ? '' : toneClass(v);
+      const color = metric === 'weight' ? MIX_COLORS[idx % MIX_COLORS.length] : (v >= 0 ? 'var(--pos)' : 'var(--neg)');
+      return `<div style="display:grid;grid-template-columns:110px 1fr 84px;align-items:center;gap:10px;padding:6px 0;">
+        <span style="font-size:12px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(r.name)}</span>
+        <div style="height:10px;border-radius:999px;background:var(--seg-bg);overflow:hidden;">
+          <div style="height:100%;width:${wPct.toFixed(1)}%;border-radius:999px;background:${color};opacity:0.85;"></div>
+        </div>
+        <span class="${cls}" style="font-size:12px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums;">${metric === 'weight' ? v.toFixed(2) + '%' : fmtPct(v)}</span>
+      </div>`;
+    }).join('');
+    legendEl.innerHTML = `<span>※ 1D(당일 변동) 및 테마별·비중 변화(ThemeHistory 월별)는 시계열로 제공됩니다.</span>`;
+    thead.innerHTML = `<tr><th>${grpLabel}</th><th class="num">현재 비중</th><th class="num">매수금액($)</th><th class="num">평가금액($)</th><th class="num">누적 손익($)</th><th class="num">누적 수익률</th></tr>`;
+    tbody.innerHTML = list.map(r => {
+      const pnl = (r.valUsd || 0) - (r.costUsd || 0);
+      return `<tr>
+        <td>${escapeHtml(r.name)}</td>
+        <td class="num">${r.weight.toFixed(2)}%</td>
+        <td class="num">${fmtUsd(r.costUsd)}</td>
+        <td class="num">${fmtUsd(r.valUsd)}</td>
+        <td class="num ${toneClass(pnl)}" style="font-weight:600;">${fmtUsdSigned(pnl)}</td>
+        <td class="num ${toneClass(r.retPct)}" style="font-weight:700;">${fmtPct(r.retPct)}</td>
+      </tr>`;
+    }).join('');
   }
 
   function renderArchiveView() {
@@ -1893,6 +2118,24 @@ html[data-theme="light"] .select-field option { background: #ffffff; color: #0f1
       state.mixGroup = b.dataset.group;
       $$('#mixGroupSeg button').forEach(x => x.classList.toggle('active', x === b));
       renderMixView();
+    });
+    $('#mixTrendGroupSeg')?.addEventListener('click', e => {
+      const b = e.target.closest('[data-mt-group]'); if (!b) return;
+      state.mixTrendGroup = b.dataset.mtGroup;
+      $$('#mixTrendGroupSeg button').forEach(x => x.classList.toggle('active', x === b));
+      renderMixTrend();
+    });
+    $('#mixTrendMetricSeg')?.addEventListener('click', e => {
+      const b = e.target.closest('[data-mt-metric]'); if (!b) return;
+      state.mixTrendMetric = b.dataset.mtMetric;
+      $$('#mixTrendMetricSeg button').forEach(x => x.classList.toggle('active', x === b));
+      renderMixTrend();
+    });
+    $('#mixTrendRangeSeg')?.addEventListener('click', e => {
+      const b = e.target.closest('[data-mt-range]'); if (!b) return;
+      state.mixTrendRange = b.dataset.mtRange;
+      $$('#mixTrendRangeSeg button').forEach(x => x.classList.toggle('active', x === b));
+      renderMixTrend();
     });
     $('#btnHomeContribExpand').addEventListener('click', () => {
       state.homeContribExpanded = !state.homeContribExpanded;
