@@ -123,13 +123,13 @@
   --tooltip-bg: rgba(15, 27, 46, 0.95);
   --tooltip-ink: #f8fafc;
   --tooltip-sub: #cbd5e1;
-  --cap-bg: rgba(22, 28, 42, 0.78);
-  --cap-border: rgba(255, 255, 255, 0.22);
-  --cap-active: rgba(255, 255, 255, 0.17);
-  --cap-icon: rgba(255, 255, 255, 0.72);
-  --cap-icon-active: #ffffff;
-  --lens-bg: rgba(22, 26, 36, 0.58);
-  --lens-border: rgba(255, 255, 255, 0.28);
+  --cap-bg: rgba(255, 255, 255, 0.36);
+  --cap-border: rgba(255, 255, 255, 0.88);
+  --cap-active: rgba(255, 255, 255, 0.80);
+  --cap-icon: rgba(15, 27, 46, 0.62);
+  --cap-icon-active: #0066cc;
+  --lens-bg: rgba(255, 255, 255, 0.50);
+  --lens-border: rgba(255, 255, 255, 0.95);
   --mix-1: #0066cc;
   --mix-2: #0c7a4b;
   --mix-3: #4f6fd6;
@@ -531,8 +531,66 @@ html[data-theme="light"] .select-field option { background: #ffffff; color: #0f1
   box-shadow: 0 2px 10px -4px rgba(15, 35, 75, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 :root[data-theme="light"] .capsule-nav {
-  background: rgba(24, 30, 44, 0.62);
-  border-color: rgba(255, 255, 255, 0.24);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.54) 0%, rgba(255, 255, 255, 0.30) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.90);
+  -webkit-backdrop-filter: blur(34px) saturate(215%) brightness(1.04);
+  backdrop-filter: blur(34px) saturate(215%) brightness(1.04);
+  box-shadow:
+    0 18px 42px -14px rgba(20, 52, 118, 0.24),
+    0 4px 12px -4px rgba(15, 35, 75, 0.10),
+    0 0 0 1px rgba(15, 35, 75, 0.06),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.45);
+}
+:root[data-theme="light"] .capsule-nav::before {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0.08) 46%, transparent 72%);
+  pointer-events: none;
+  z-index: 0;
+}
+:root[data-theme="light"] .capsule-indicator {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(235, 245, 255, 0.72) 100%);
+  box-shadow:
+    0 6px 16px -6px rgba(20, 52, 118, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 -1px 0 rgba(0, 102, 204, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+}
+:root[data-theme="light"] .capsule-indicator.lens {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.62) 0%, rgba(226, 240, 255, 0.42) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.98);
+  -webkit-backdrop-filter: blur(22px) saturate(230%) brightness(1.06);
+  backdrop-filter: blur(22px) saturate(230%) brightness(1.06);
+  box-shadow:
+    0 16px 34px -8px rgba(20, 52, 118, 0.28),
+    inset 0 1.5px 0 rgba(255, 255, 255, 1),
+    inset 0 -1.5px 0 rgba(255, 255, 255, 0.55);
+}
+
+/* Scroll Stagger Reveal */
+.reveal-item {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition:
+    opacity 460ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--stagger-i, 0) * 48ms);
+  will-change: opacity, transform;
+}
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  will-change: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }
 .mkt-item.macro-wide { grid-column: 1 / -1; }
 .mkt-subnote { font-size: 10.5px; color: var(--ink-3); margin-top: 3px; line-height: 1.35; }
@@ -866,7 +924,7 @@ html[data-theme="light"] .select-field option { background: #ffffff; color: #0f1
             <div class="card-head">
               <div>
                 <h2 class="card-title">Watchlist</h2>
-                <p class="card-sub" id="watchlistSub">고변동·주요 변동 종목 (대표 6개)</p>
+                <p class="card-sub" id="watchlistSub">미보유 관심 종목 (대표 6개)</p>
               </div>
               <button type="button" class="toggle-chip" id="btnWatchlistExpand">전체 보기</button>
             </div>
@@ -1385,32 +1443,83 @@ html[data-theme="light"] .select-field option { background: #ffffff; color: #0f1
   }
 
   function renderWatchlist() {
-    const sorted = HOLDINGS.slice().sort((a, b) => Math.abs(b.dayPct) - Math.abs(a.dayPct));
+    const listEl = $('#watchlistList');
+    const scrollEl = $('#watchlistScroll');
+    const btnEl = $('#btnWatchlistExpand');
+    const subEl = $('#watchlistSub');
+    if (!listEl) return;
+
+    // hub API에서 아직 watchlist 배열을 내려주지 않으면(배포 전) 보유 종목을 절대 섞지 않는다.
+    if (!Array.isArray(DATA.watchlist)) {
+      listEl.innerHTML = `<div class="card-sub" style="padding:12px 2px;">미보유 워치리스트 연동 대기 중입니다. (허브 API 업데이트 후 자동 표시)</div>`;
+      if (scrollEl) scrollEl.classList.remove('expanded');
+      if (btnEl) btnEl.style.display = 'none';
+      if (subEl) subEl.textContent = '미보유 관심 종목 연동 대기';
+      return;
+    }
+
+    // 2중 방어: 프런트에서도 현재 보유 종목 티커를 제외
+    const heldSet = new Set();
+    HOLDINGS.forEach(h => {
+      const tk = String(h.ticker || '').trim().toUpperCase();
+      if (!tk) return;
+      heldSet.add(tk);
+      if (tk.includes(':')) heldSet.add(tk.split(':').pop());
+    });
+    const unheld = DATA.watchlist.filter(w => {
+      const tk = String(w.ticker || '').trim().toUpperCase();
+      if (!tk || heldSet.has(tk)) return false;
+      if (tk.includes(':') && heldSet.has(tk.split(':').pop())) return false;
+      return true;
+    });
+
+    if (!unheld.length) {
+      listEl.innerHTML = `<div class="card-sub" style="padding:12px 2px;">표시할 미보유 관심 종목이 없습니다.</div>`;
+      if (scrollEl) scrollEl.classList.remove('expanded');
+      if (btnEl) btnEl.style.display = 'none';
+      if (subEl) subEl.textContent = '미보유 관심 종목 0개';
+      return;
+    }
+
+    // 52주 고점 대비 낙폭이 큰 순으로 정렬
+    const sorted = unheld.slice().sort((a, b) => {
+      const av = typeof a.off52Pct === 'number' ? a.off52Pct : 999;
+      const bv = typeof b.off52Pct === 'number' ? b.off52Pct : 999;
+      return av - bv;
+    });
     const expanded = state.watchlistExpanded;
     const list = expanded ? sorted : sorted.slice(0, 6);
-    const maxAbs = Math.max(0.5, ...HOLDINGS.map(x => Math.abs(x.dayPct)));
-    $('#watchlistList').innerHTML = list.map(h => {
-      const v = h.dayPct;
-      const pct = Math.min(50, (Math.abs(v) / maxAbs) * 50);
-      const left = v >= 0 ? 50 : 50 - pct;
-      const cls = v >= 0 ? 'pos' : 'neg';
+    if (btnEl) {
+      btnEl.style.display = sorted.length > 6 ? '' : 'none';
+      btnEl.textContent = expanded ? '접기' : '전체 보기';
+    }
+    const maxAbs = Math.max(5, ...sorted.map(x => typeof x.off52Pct === 'number' ? Math.abs(x.off52Pct) : 0));
+    listEl.innerHTML = list.map(w => {
+      const off = typeof w.off52Pct === 'number' ? w.off52Pct : null;
+      const pct = off !== null ? Math.min(100, (Math.abs(off) / maxAbs) * 100) : 0;
+      const depth = off === null ? '' : (off > -10 ? 'near' : off > -25 ? 'mid' : 'deep');
+      const cls = off === null ? '' : (off >= 0 ? 'pos' : 'neg');
+      const priceText = typeof w.priceUsd === 'number' ? fmtUsd(w.priceUsd) : '—';
+      const peText = typeof w.pe === 'number' ? ` · P/E ${w.pe.toFixed(1)}` : '';
+      const valText = off !== null ? `${off < 0 ? '▵' : ''}${Math.abs(off).toFixed(1)}%` : '—';
+      const barWidth = off !== null ? Math.max(4, Math.min(100, 100 + off)) : 0;
       return `
         <div class="contrib-row">
           <div class="contrib-name-wrap">
-            <div class="contrib-name">${escapeHtml(h.ticker)} · ${escapeHtml(h.company)}</div>
-            <div class="contrib-cat">${escapeHtml(h.sector1)}</div>
+            <div class="contrib-name">${escapeHtml(w.ticker)}</div>
+            <div class="contrib-cat">${escapeHtml(w.sector || 'Watchlist')} · ${priceText}${peText}</div>
           </div>
-          <div class="contrib-track" aria-hidden="true">
-            <span class="contrib-mid"></span>
-            <span class="contrib-bar ${cls}" style="left:${left}%;width:${pct}%"></span>
+          <div class="contrib-track" aria-hidden="true" title="52주 고점 대비 ${valText}">
+            <span class="contrib-bar ${depth === 'near' ? 'pos' : 'neg'}" style="left:0;width:${(off !== null ? barWidth : 0).toFixed(1)}%;opacity:${depth === 'mid' ? 0.72 : 0.88};"></span>
           </div>
-          <div class="contrib-val ${cls}">${fmtPct(v)}</div>
+          <div class="contrib-val ${cls}" title="52주 고점 대비">${valText}</div>
         </div>
       `;
     }).join('');
-    $('#watchlistScroll').classList.toggle('expanded', expanded);
-    $('#btnWatchlistExpand').textContent = expanded ? '접기' : '전체 보기';
-    $('#watchlistSub').textContent = expanded ? '전체 28종목 (절대 변동률 순)' : '고변동·주요 변동 종목 (대표 6개)';
+    if (scrollEl) scrollEl.classList.toggle('expanded', expanded);
+    if (subEl) subEl.textContent = expanded
+      ? `미보유 ${sorted.length}종목 (52주 고점 대비 낙폭 순)`
+      : `미보유 관심 종목 (${list.length} / ${sorted.length}개 · 52주 고점 대비)`;
   }
 
   function renderHome() {
@@ -1990,7 +2099,46 @@ html[data-theme="light"] .select-field option { background: #ffffff; color: #0f1
     if (!$('.modal-backdrop.open')) document.body.classList.remove('modal-open');
   }
 
-  function renderActiveView() {
+  // ── 스크롤 스태거 효과 (IntersectionObserver + prefers-reduced-motion) ────
+  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let revealObserver = null;
+  function setupScrollStagger(resetView) {
+    const activePanel = document.querySelector(`#view-${state.view}`);
+    if (!activePanel) return;
+    const targets = activePanel.querySelectorAll('.card, .insight-card, .archive-card');
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+      targets.forEach(el => { el.classList.add('reveal-item', 'is-visible'); el.style.setProperty('--stagger-i', 0); });
+      return;
+    }
+    if (!revealObserver) {
+      revealObserver = new IntersectionObserver((entries) => {
+        let batchIdx = 0;
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          el.style.setProperty('--stagger-i', Math.min(batchIdx++, 7));
+          el.classList.add('is-visible');
+          revealObserver.unobserve(el);
+        });
+      }, { rootMargin: '0px 0px -6% 0px', threshold: 0.04 });
+    }
+    const vh = window.innerHeight || 800;
+    let initialIdx = 0;
+    targets.forEach(el => {
+      if (resetView) el.classList.remove('is-visible');
+      if (el.classList.contains('is-visible')) return;
+      el.classList.add('reveal-item');
+      const rect = el.getBoundingClientRect();
+      if (rect.top < vh * 0.96 && rect.bottom > 0) {
+        el.style.setProperty('--stagger-i', Math.min(initialIdx++, 7));
+        requestAnimationFrame(() => el.classList.add('is-visible'));
+      } else {
+        revealObserver.observe(el);
+      }
+    });
+  }
+
+  function renderActiveView(resetStagger = false) {
     $$('.view-panel').forEach(s => s.classList.toggle('active', s.id === `view-${state.view}`));
     $$('.sidebar-btn').forEach(b => b.setAttribute('aria-selected', String(b.dataset.viewTrigger === state.view)));
     $$('.capsule-btn').forEach(b => b.setAttribute('aria-selected', String(b.dataset.view === state.view)));
@@ -1998,13 +2146,14 @@ html[data-theme="light"] .select-field option { background: #ffffff; color: #0f1
     else if (state.view === 'trend') renderTrendView();
     else if (state.view === 'mix') renderMixView();
     else if (state.view === 'archive') renderArchiveView();
+    setupScrollStagger(resetStagger);
   }
 
   function switchView(next) {
     if (!VIEW_ORDER.includes(next)) return;
     state.view = next;
     capsuleController.setTargetIndex(VIEW_ORDER.indexOf(next), true);
-    renderActiveView();
+    renderActiveView(true);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
