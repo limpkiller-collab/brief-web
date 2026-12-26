@@ -1520,7 +1520,7 @@ html[data-theme="light"] .select-field option { background: #ffffff; color: #0f1
     const etfS1 = (DATA.sector1 || []).find(x => x.name === 'ETF') || { weight: 0 };
     const techS1 = (DATA.sector1 || []).find(x => x.name === 'Technology') || { weight: 0 };
     if (!HOLDINGS.length) {
-      $('#homeCheckpoints').innerHTML = `<div class="insight-card"><div class="icon-chip info" aria-hidden="true">${chipIcon('info')}</div><div class="insight-body"><div class="insight-title">실데이터 연결 대기 중</div><div class="insight-desc">대시보드 홈에서 Passkey 로그인으로 진입하거나 좌측 하단 API 설정에서 연결해 주세요.</div></div></div>`;
+      $('#homeCheckpoints').innerHTML = `<div class="insight-card"><div class="icon-chip info" aria-hidden="true">${chipIcon('info')}</div><div class="insight-body"><div class="insight-title">데이터를 기다리는 중</div><div class="insight-desc">데이터를 받으면 여기에 표시됩니다.</div></div></div>`;
       return;
     }
 
@@ -1541,7 +1541,10 @@ html[data-theme="light"] .select-field option { background: #ffffff; color: #0f1
     const dayCls = toneClass(S.dailyPnlKrw);
     const nqChg = (DATA.summary.market && DATA.summary.market[2] && DATA.summary.market[2].chg) || 0;
     $('#heroHeadline').innerHTML = `일수익 <span class="${dayCls}">${fmtKrwSigned(S.dailyPnlKrw)} (${fmtPct(S.dailyPct)})</span>,<br>총자산 ${(S.totalKrw / 1e8).toFixed(2)}억을 ${marketOpen ? '기록 중입니다.' : '기록했습니다.'}`;
-    $('#heroSummary').innerHTML = `보유 ${HOLDINGS.length}개 종목 중 <span class="pos" style="font-weight:600;">${upCount}개 상승</span> / <span class="neg" style="font-weight:600;">${downCount}개 하락</span> · ${escapeHtml(topGain.ticker)}(${pnlSpan(topGain.dayPnlUsd, fmtUsdSigned(topGain.dayPnlUsd))})·나스닥(${pnlSpan(nqChg, fmtPct(nqChg))}). 원화 기준 누적 평가손익은 ${pnlSpan(S.totalPnlKrw, fmtKrwSigned(S.totalPnlKrw))}(${pnlSpan(S.totalRetKrwPct, fmtPct(S.totalRetKrwPct))})이며, 현금 비중은 ${cashPct.toFixed(2)}%입니다.`;
+    // 국채 수익률은 전일 대비 bp. 색은 아래 금리 카드와 같이 오르면 빨강
+    const mc = S.macro || {};
+    const bp = y => y && typeof y.chgBp === 'number' ? pnlSpan(-y.chgBp, `${y.chgBp < 0 ? '▵' : ''}${Math.abs(y.chgBp).toFixed(1)}bp`) : '—';
+    $('#heroSummary').innerHTML = `보유 ${HOLDINGS.length}개 종목 중 <span class="pos" style="font-weight:600;">${upCount}개 상승</span> / <span class="neg" style="font-weight:600;">${downCount}개 하락</span><br>${escapeHtml(topGain.ticker)}(${pnlSpan(topGain.dayPnlUsd, fmtUsdSigned(topGain.dayPnlUsd))})·<span style="white-space:nowrap;">나스닥(${pnlSpan(nqChg, fmtPct(nqChg))})·</span><wbr><span style="white-space:nowrap;">2Y/10Y 국채(${bp(mc.us2y)}/${bp(mc.us10y)})</span><br>원화 기준 누적 평가손익은 ${pnlSpan(S.totalPnlKrw, fmtKrwSigned(S.totalPnlKrw))}(${pnlSpan(S.totalRetKrwPct, fmtPct(S.totalRetKrwPct))})`;
 
     $('#heroKpis').innerHTML = `
       <div class="kpi-cell">
