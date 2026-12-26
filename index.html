@@ -361,16 +361,6 @@ svg { display: block; max-width: 100%; }
 .contrib-bar.neg { background: var(--neg); }
 .contrib-val { text-align: right; font-size: 12.5px; font-weight: 700; white-space: nowrap; }
 
-.accordion-list { display: flex; flex-direction: column; gap: 8px; }
-.acc-item { border-radius: var(--r-md); background: var(--glass-soft); border: 1px solid var(--hairline); overflow: hidden; }
-.acc-trigger { width: 100%; min-height: 46px; padding: 11px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; font-size: 13.5px; font-weight: 600; color: var(--ink); }
-.acc-trigger .chev { color: var(--ink-3); flex: none; transition: transform 220ms var(--ease-out); }
-.acc-item.open .acc-trigger .chev { transform: rotate(180deg); }
-.acc-content { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 240ms var(--ease-out); }
-.acc-item.open .acc-content { grid-template-rows: 1fr; }
-.acc-inner { overflow: hidden; }
-.acc-body { padding: 0 14px 14px; font-size: 13px; line-height: 1.62; color: var(--ink-2); }
-.acc-body ul { margin-top: 6px; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
 
 .mix-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; align-items: center; }
 .donut-wrap { position: relative; width: 220px; height: 220px; margin: 0 auto; }
@@ -950,16 +940,6 @@ html[data-theme="light"] .select-field option { background: #ffffff; color: #0f1
             <div class="contrib-scroll" id="watchlistScroll">
               <div class="contrib-list" id="watchlistList"></div>
             </div>
-          </section>
-
-          <section class="card">
-            <div class="card-head">
-              <div>
-                <h2 class="card-title">핵심 요약 노트</h2>
-                <p class="card-sub" id="latestEdMeta" style="display:none;"></p>
-              </div>
-            </div>
-            <div class="accordion-list" id="homeAccordion"></div>
           </section>
         </div>
       </div>
@@ -1684,37 +1664,7 @@ html[data-theme="light"] .select-field option { background: #ffffff; color: #0f1
     renderContribBars($('#homeContribList'), $('#homeContribScroll'), $('#homeContribSub'), $('#btnHomeContribExpand'), state.contribMode, state.homeContribExpanded);
     renderWatchlist();
 
-    if (!HOLDINGS.length || !TREND.length) { $('#heroHeadline').textContent = 'API 연결이 필요합니다.'; $('#heroSummary').textContent = '좌측 하단 또는 상단 설정에서 API 엔드포인트와 토큰을 입력하면 실시간 포트폴리오 데이터가 표시됩니다.'; $('#heroDateNote').textContent = '미연결'; $('#heroKpis').innerHTML = ''; $('#homeMarketGrid').innerHTML = ''; $('#homeCheckpoints').innerHTML = ''; $('#homeAccordion').innerHTML = ''; $('#homeChartMeta').textContent = ''; return; }
-    const curMonth = MONTHLY[0] || { m: '-', val: 0, inv: 0, mom: 0, div: 0 };
-    const prevMonth = MONTHLY[1] || { m: '-', val: 0, retPct: 0, div: 0, mom: 0 };
-    const lastPt = TREND[TREND.length - 1];
-    const acc = [
-      {
-        title: `누적 수익률 vs S&P 500 (${S.historyStart.slice(0, 7)}~)`,
-        body: `총수익률 ${pnlSpan(S.totalReturnPct, fmtPct(S.totalReturnPct))} (원화 평가손익 ${pnlSpan(lastPt.p, fmtKrwSigned(lastPt.p))}) vs 동기간 S&P 500 누적 수익률 ${pnlSpan(S.spReturnPct, fmtPct(S.spReturnPct))}. 기준일 ${S.dateLabel} · 총 ${S.historyTotalDays.toLocaleString('ko-KR')}일 기록.`
-      },
-      {
-        title: `이번 달 현황 (${curMonth.m})`,
-        body: `평가금액 ${fmtKrw(curMonth.val)} · 누적 투자금액 ${fmtKrw(curMonth.inv)} · 전월 대비 ${pnlSpan(curMonth.mom, fmtKrwSigned(curMonth.mom))} · 월배당금 ${pnlSpan(curMonth.div, fmtKrw(curMonth.div))} (월평균 수익금 ${pnlSpan(S.monthlyAvgPnl, fmtKrwSigned(S.monthlyAvgPnl))}).`
-      },
-      {
-        title: `직전 월 마감 (${prevMonth.m})`,
-        body: `평가금액 ${fmtKrw(prevMonth.val)} · 누적 수익률 ${pnlSpan(prevMonth.retPct, fmtPct(prevMonth.retPct))} · 월배당금 ${pnlSpan(prevMonth.div, fmtKrw(prevMonth.div))} · 전월 대비 ${pnlSpan(prevMonth.mom, fmtKrwSigned(prevMonth.mom))}.`
-      }
-    ];
-    if (acc.length) {
-      $('#latestEdMeta').textContent = '';
-      $('#homeAccordion').innerHTML = acc.map((c, idx) => `
-        <div class="acc-item ${idx === 0 ? 'open' : ''}">
-          <button type="button" class="acc-trigger" aria-expanded="${idx === 0}">
-            <span>${escapeHtml(c.title)}</span>
-            <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-          </button>
-          <div class="acc-content"><div class="acc-inner"><div class="acc-body"><p>${c.body}</p></div></div></div>
-        </div>
-      `).join('');
-    }
-
+    if (!HOLDINGS.length || !TREND.length) { $('#heroHeadline').textContent = '자산 추이를 받지 못했습니다.'; $('#heroSummary').textContent = '새로고침해도 같으면 주식 시트의 History 탭을 확인해 주세요.'; $('#heroDateNote').textContent = '미연결'; $('#heroKpis').innerHTML = ''; $('#homeMarketGrid').innerHTML = ''; $('#homeCheckpoints').innerHTML = ''; $('#homeAccordion').innerHTML = ''; $('#homeChartMeta').textContent = ''; return; }
     const series = filterTrendByRange(state.range);
     if (!series.length) { $('#trendStats').innerHTML = ''; $('#trendTableBody').innerHTML = ''; $('#trendMobileLog').innerHTML = ''; return; }
     const first = series[0], last = series[series.length - 1];
@@ -2239,8 +2189,6 @@ html[data-theme="light"] .select-field option { background: #ffffff; color: #0f1
       if (vt) { switchView(vt.dataset.viewTrigger); return; }
       const rb = e.target.closest('[data-range]');
       if (rb) { state.range = rb.dataset.range; renderRangeSegs(); state.view === 'trend' ? renderTrendView() : renderHome(); return; }
-      const acc = e.target.closest('.acc-trigger');
-      if (acc) { const it = acc.closest('.acc-item'); acc.setAttribute('aria-expanded', String(it.classList.toggle('open'))); return; }
       const mb = e.target.closest('[data-mix-idx]');
       if (mb) {
         const idx = +mb.dataset.mixIdx;
