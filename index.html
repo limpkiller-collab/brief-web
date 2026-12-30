@@ -907,7 +907,7 @@ html[data-theme="light"] .select-field option { background: #ffffff; color: #0f1
               </div>
             </div>
             <div class="market-grid" id="homeMarketGrid"></div>
-            <div class="mkt-source-row"><span>시트 외 시장 데이터 · Cboe/보도 기준</span><a class="mkt-ext-link" href="https://www.cmegroup.com/markets/interest-rates/cme-fedwatch-tool?redirect=/trading/interest-rates/countdown-to-fomc.html" target="_blank" rel="noopener noreferrer">CME FedWatch ↗</a></div>
+            <div class="mkt-source-row"><span>시트 외 시장 데이터 · FRED/Yahoo/Kalshi 기준</span><a class="mkt-ext-link" href="https://www.cmegroup.com/markets/interest-rates/cme-fedwatch-tool?redirect=/trading/interest-rates/countdown-to-fomc.html" target="_blank" rel="noopener noreferrer">CME FedWatch ↗</a></div>
           </section>
 
           <section class="card">
@@ -1584,12 +1584,12 @@ html[data-theme="light"] .select-field option { background: #ffffff; color: #0f1
             value: `${fomc.label || '—'} ${typeof fomc.prob === 'number' ? fomc.prob.toFixed(1) + '%' : ''}`.trim(),
             chg: fomc.diffLabel || '',
             tone: 'warn',
-            note: fomc.date ? `${fomc.date} 기준` : '',
+            note: fomc.note || (fomc.date ? `${fomc.date} 기준` : ''),
             wide: true,
             isFomc: true,
             fomc
           }
-        : { name: '다음 FOMC 예상', value: '—', chg: '', tone: '', note: 'CME FedWatch 데이터 연동 대기', wide: true, isFomc: false }
+        : { name: '다음 FOMC 예상', value: '—', chg: '', tone: '', note: 'FOMC 확률 데이터 연동 대기', wide: true, isFomc: false }
     ];
     $('#homeMarketGrid').innerHTML = (S.market || []).map(m => `
       <div class="mkt-item${m.chg === null ? ' macro-wide' : ''}">
@@ -1613,10 +1613,10 @@ html[data-theme="light"] .select-field option { background: #ffffff; color: #0f1
         </div>
         <div class="fomc-probs">
           <span>동결 <b>${typeof x.fomc.hold === 'number' ? x.fomc.hold.toFixed(1) + '%' : '—'}</b></span>
+          ${typeof x.fomc.hike === 'number' ? `<span>·</span><span>인상 <b>${x.fomc.hike.toFixed(1)}%</b></span>` : ''}
           <span>·</span>
           <span>인하 <b>${typeof x.fomc.cut === 'number' ? x.fomc.cut.toFixed(1) + '%' : '—'}</b></span>
-          <span>·</span>
-          <span style="color:var(--ink-3);">${escapeHtml(x.note)}</span>
+          ${x.note ? `<span>·</span><span style="color:var(--ink-3);">${escapeHtml(x.note)}</span>` : ''}
         </div>
       </div>
     ` : `
